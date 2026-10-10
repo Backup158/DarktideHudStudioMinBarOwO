@@ -15,7 +15,7 @@ return {
 	library_label = "OwO Ally Icons",
 	localizations = {},
 	member_id = "owo_ally_icons_2",
-	mod_version = 4,
+	mod_version = 5,
 	name = "owo_ally_icons",
 	nodes = {
 		{
@@ -181,7 +181,7 @@ local player_has_heal_stimm = player_has_stimm and (sources.player_2.stimms.id =
 if (player_has_heal_stimm) then\
     local ally_is_last_wound = false\
     local ally_iterator = 1\
-    while (not ally_is_last_wound) and (ally_iterator < 4) do\
+    while (not ally_is_last_wound) and (ally_iterator <= 4) do\
         local current_ally = sources[\"player_\"..tostring(ally_iterator)]\
         if (current_ally and current_ally.state and current_ally.state.alive) and\
                 (current_ally and current_ally.state and current_ally.state.bot) and\

@@ -1,3 +1,7 @@
+# 1.3.1 - 2026-10-10
+## Fix
+- Ally Panel and Player Panel Stimms were not checking player_4 for low health
+
 # 1.3.0 - 2026-10-09
 ## New
 - Ally Panel
