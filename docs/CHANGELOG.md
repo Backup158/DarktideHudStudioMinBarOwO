@@ -1,3 +1,15 @@
+# 1.4.0 - 2026-11-01
+## New
+- Ally Icons Highlight
+    - Alternative setup for Ally Icons. Essentially the same, but I think it's different enough that having both options is good
+    - [Hub Only] Portrait and [ODO] Weapon loadout
+    - The bottom row is rearranged to be a bit roomier
+- Hub Player Info
+    - A standalone version of the portrait from Ally Icons Highlight.
+    - Easier to add into the old one or on its own for your player panel.
+## Fix
+- Stimm logic check was failing for allies on last wound
+
 # 1.3.1 - 2026-10-10
 ## Fix
 - Ally Panel and Player Panel Stimms were not checking player_4 for low health

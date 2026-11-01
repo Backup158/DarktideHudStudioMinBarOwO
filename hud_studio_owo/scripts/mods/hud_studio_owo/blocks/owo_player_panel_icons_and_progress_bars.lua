@@ -1,33 +1,10 @@
 return {
-	deleted_nodes = {
-		{
-			id = "progress_bar",
-			offset = {
-				-60,
-				30,
-			},
-			style = {
-				color = {
-					255,
-					120,
-					220,
-					255,
-				},
-			},
-			type = "progress_bar",
-			values = {
-				current = 60,
-				max = 100,
-			},
-		},
-	},
 	design_aspect = 1.7777777777777777,
 	design_hud_scale = 0.59999999999999998,
 	design_resolution = {
 		1920,
 		1080,
 	},
-	export_mod = "hud_studio_owo",
 	gamemodes = {
 		meatgrinder = true,
 		mission = true,
@@ -35,8 +12,9 @@ return {
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "OwO Player Panel Icons and Progress Bars",
+	library_label = "OwO Player Panel Icons and Progress Bars",
 	localizations = {},
-	mod_version = 2,
+	mod_version = 3,
 	name = "owo_player_panel_icons_and_progress_bars",
 	nodes = {
 		{
@@ -98,9 +76,7 @@ return {
 						},
 					},
 					material = {
-						field = "ability.icon",
 						kind = "fixed",
-						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -163,9 +139,7 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						field = "identity.slot_color",
 						kind = "thresholds",
-						source = "player_1",
 						thresholds = {
 							current = {
 								field = "status.health_percent",
@@ -541,9 +515,7 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						field = "identity.slot_color",
 						kind = "thresholds",
-						source = "player_1",
 						thresholds = {
 							list = {
 								{
@@ -615,9 +587,7 @@ return {
 						source = "player_1",
 					},
 					max = {
-						field = "ability.progress_percent_to_max_charges",
 						kind = "fixed",
-						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -686,73 +656,7 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						field = "identity.slot_color",
 						kind = "fixed",
-						source = "player_1",
-						thresholds = {
-							list = {
-								{
-									color = {
-										17,
-										221,
-										120,
-										255,
-									},
-									pct = 0,
-								},
-								{
-									color = {
-										59,
-										221,
-										120,
-										255,
-									},
-									pct = 60,
-								},
-								{
-									color = {
-										120,
-										221,
-										120,
-										255,
-									},
-									pct = 80,
-								},
-								{
-									color = {
-										156,
-										221,
-										120,
-										255,
-									},
-									pct = 90,
-								},
-								{
-									color = {
-										255,
-										221,
-										120,
-										255,
-									},
-									pct = 97,
-								},
-								{
-									color = {
-										255,
-										195,
-										15,
-										255,
-									},
-									pct = 100,
-								},
-							},
-							mirror = {
-								current = "current",
-								max = "max",
-							},
-							payload = "color",
-							scale = "percent",
-						},
 					},
 					current = {
 						field = "stimms.active_percent_remaining",
@@ -760,9 +664,7 @@ return {
 						source = "player_1",
 					},
 					max = {
-						field = "ability.progress_percent_to_max_charges",
 						kind = "fixed",
-						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -830,9 +732,7 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						field = "identity.slot_color",
 						kind = "thresholds",
-						source = "player_1",
 						thresholds = {
 							current = {
 								field = "stimms.hive_scum_progress_percent_to_next_charge",
@@ -924,7 +824,7 @@ return {
 		},
 	},
 	offset = {
-		60,
+		62,
 		-30,
 	},
 	opacity = {
@@ -934,7 +834,10 @@ return {
 	save_name = "owo_player_panel_icons_and_progress_bars",
 	scale_anchor = "origin",
 	screen_anchor = "bottom",
-	summary = "Contextual color-coded icons for player stats and abilities. Progress bars for ability and Scum stimms.",
+	summary = "Contextual color-coded icons for player stats and abilities. Progress bars for ability, peril, and Scum stimms.\
+\
+Preview shows ability ready, Stamina (it fades in as you run out), Health and Stimm, and Toughness.\
+Progress bars are below.",
 	tags = {
 		"icon",
 		"color",
@@ -951,7 +854,7 @@ return {
 	transition = {
 		fade_out = 0.20000000000000001,
 	},
-	version = 2,
+	version = 6,
 	visible = {
 		conditions = {
 			rows = {
@@ -971,6 +874,5 @@ return {
 			},
 		},
 		kind = "conditions",
-		on = false,
 	},
 }

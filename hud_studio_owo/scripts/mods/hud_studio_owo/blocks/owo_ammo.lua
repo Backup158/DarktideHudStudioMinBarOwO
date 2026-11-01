@@ -14,7 +14,7 @@ return {
 	label = "OwO Ammo",
 	library_label = "OwO Ammo",
 	localizations = {},
-	mod_version = 3,
+	mod_version = 4,
 	name = "owo_ammo",
 	nodes = {
 		{
@@ -1120,7 +1120,7 @@ visible = (\
 	tags = {
 		"ammo",
 	},
-	version = 4,
+	version = 6,
 	visible = {
 		conditions = {
 			rows = {

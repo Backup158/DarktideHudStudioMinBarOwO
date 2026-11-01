@@ -14,8 +14,8 @@ return {
 	label = "OwO Ally Icons",
 	library_label = "OwO Ally Icons",
 	localizations = {},
-	member_id = "owo_ally_icons_2",
-	mod_version = 5,
+	member_id = "owo_ally_icons",
+	mod_version = 7,
 	name = "owo_ally_icons",
 	nodes = {
 		{
@@ -24,7 +24,7 @@ return {
 					material = {
 						field = "pocketables.icon_small",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						body = "-- Always show if hotkey was held\
@@ -32,20 +32,20 @@ local hotkey_held = sources.keys and sources.keys.t and sources.keys.t.held\
 if hotkey_held then return true end\
 \
 -- Has Deployable\
-local player_alive = sources.player_2 and sources.player_2.state and sources.player_2.state.alive\
-local deployable_held = player_alive and sources.player_2.pocketables and sources.player_2.pocketables.deployable_is_held\
+local player_alive = sources.player_1 and sources.player_1.state and sources.player_1.state.alive\
+local deployable_held = player_alive and sources.player_1.pocketables and sources.player_1.pocketables.deployable_is_held\
 --     Just picked up\
 local deployable_picked_up = anim.changed(state, \"pocketable_icon_linger_on_pickup_visible_2\", deployable_held)\
 if deployable_picked_up then return true end\
 --     Status changed\
 -- Player status charges (gets disabled or dies)\
-local player_disabled = sources.player_2 and sources.player_2.state and sources.player_2.state.disabled\
+local player_disabled = sources.player_1 and sources.player_1.state and sources.player_1.state.disabled\
 if player_disabled and (player_disabled ~= 0) then return true end\
 local player_alive_changed = anim.changed(state, \"pocketable_icon_linger_on_pickup_visible_3\", player_alive)\
 if player_alive_changed then return true end\
 \
 -- Visibility based on deployable ID\
-local deployable_id = tostring(sources.player_2 and sources.player_2.pocketables and sources.player_2.pocketables.id)\
+local deployable_id = tostring(sources.player_1 and sources.player_1.pocketables and sources.player_1.pocketables.id)\
 --     Medical crate\
 --     Show if teammates are missing the amount it can heal (not accounting for Field Improv corrution)\
 if (deployable_id == \"med_crate_pocketable\") then\
@@ -130,17 +130,17 @@ visible = false",
 				value = {
 					color = {
 						body = "-- Exit if no stimm held\
-if not (sources and sources.player_2 and sources.player_2.stimms and sources.player_2.stimms.held ) then\
+if not (sources and sources.player_1 and sources.player_1.stimms and sources.player_1.stimms.held ) then\
     return { 0, 255, 255, 255 }\
 end\
 \
-local vanilla_stimm_color = sources.player_2.stimms.held_color or { 255, 255, 255, 255 }\
+local vanilla_stimm_color = sources.player_1.stimms.held_color or { 255, 255, 255, 255 }\
 color = vanilla_stimm_color\
 \
 -- Uses color from RecolorStimms. Defaults to vanilla\
 local RecolorStimms = get_mod(\"RecolorStimms\")\
 if RecolorStimms then\
-    local held_stimm_id = sources.player_2.stimms.id\
+    local held_stimm_id = sources.player_1.stimms.id\
     -- Break if no stimm id found somehow\
     if not (\
         (held_stimm_id) \
@@ -159,7 +159,7 @@ end\
 					material = {
 						field = "stimms.icon_small",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						body = "-- Hotkey Override On Demand\
@@ -167,25 +167,24 @@ local held_hotkey = sources.keys and sources.keys.t and sources.keys.t.held\
 if (held_hotkey and held_hotkey ~= 0) then return true end\
 \
 -- Checks if Player has Stimm\
-local player_alive = sources.player_2 and sources.player_2.state and sources.player_2.state.alive\
-local player_has_stimm = player_alive and sources.player_2 and sources.player_2.stimms and sources.player_2.stimms.held\
+local player_alive = sources.player_1 and sources.player_1.state and sources.player_1.state.alive\
+local player_has_stimm = player_alive and sources.player_1 and sources.player_1.stimms and sources.player_1.stimms.held\
 \
 -- Player status charges (gets disabled or dies)\
-local player_disabled = sources.player_2 and sources.player_2.state and sources.player_2.state.disabled\
+local player_disabled = sources.player_1 and sources.player_1.state and sources.player_1.state.disabled\
 if player_disabled then return true end\
 local player_alive_changed = anim.changed(state, \"stimm_icon_appear_if_ally_on_last_wound_visible_4\", player_alive)\
 if player_alive_changed then return true end\
 \
 -- This player has heal stimm and any teammate is on their last wound\
-local player_has_heal_stimm = player_has_stimm and (sources.player_2.stimms.id == \"syringe_corruption_pocketable\")\
+local player_has_heal_stimm = player_has_stimm and (sources.player_1.stimms.id == \"syringe_corruption_pocketable\")\
 if (player_has_heal_stimm) then\
     local ally_is_last_wound = false\
     local ally_iterator = 1\
     while (not ally_is_last_wound) and (ally_iterator <= 4) do\
         local current_ally = sources[\"player_\"..tostring(ally_iterator)]\
-        if (current_ally and current_ally.state and current_ally.state.alive) and\
-                (current_ally and current_ally.state and current_ally.state.bot) and\
-                (current_ally and current_ally.status and current_ally.status.wounds) then\
+        if (current_ally and current_ally.state and ((not current_ally.state.bot) and current_ally.state.alive)) and\
+        (current_ally and current_ally.status and current_ally.status.wounds) then\
             -- If ally is on 1 wound\
             if (tonumber(current_ally.status.wounds) == 1) then\
               return true\
@@ -236,7 +235,7 @@ visible = false",
 					material = {
 						field = "ability.icon",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					opacity = {
 						kind = "thresholds",
@@ -244,7 +243,7 @@ visible = false",
 							current = {
 								field = "ability.progress_percent_to_next_charge",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = 0,
 							},
 							list = {
@@ -290,7 +289,7 @@ visible = false",
 									lhs = {
 										field = "ability.progress_percent_to_next_charge",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = ">",
 									rhs = {
@@ -303,7 +302,7 @@ visible = false",
 									lhs = {
 										field = "ability.progress_percent_to_next_charge",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "changed",
 								},
@@ -347,7 +346,7 @@ visible = false",
 							current = {
 								field = "ability.progress_percent_to_next_charge",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = 0,
 							},
 							list = {
@@ -393,7 +392,7 @@ visible = false",
 							current = {
 								field = "ability.progress_percent_to_next_charge",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = 0,
 							},
 							list = {
@@ -439,7 +438,7 @@ visible = false",
 									lhs = {
 										field = "ability.progress_percent_to_next_charge",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = ">",
 									rhs = {
@@ -452,7 +451,7 @@ visible = false",
 									lhs = {
 										field = "ability.progress_percent_to_next_charge",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "changed",
 								},
@@ -496,7 +495,7 @@ visible = false",
 					text = {
 						field = "blitz.count",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					text2 = {
 						kind = "fixed",
@@ -504,7 +503,7 @@ visible = false",
 					text3 = {
 						field = "blitz.max_count",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -514,7 +513,7 @@ visible = false",
 									lhs = {
 										field = "blitz.uses_charges",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 										value = "uses",
 									},
 									op = "true",
@@ -569,66 +568,38 @@ visible = false",
 			callbacks = {
 				value = {
 					color = {
-						kind = "thresholds",
-						thresholds = {
-							current = {
-								field = "blitz.count_percent",
-								kind = "source",
-								source = "player_2",
-								value = 0,
-							},
-							list = {
-								{
-									color = {
-										255,
-										172,
-										40,
-										40,
-									},
-									pct = 0,
-								},
-								{
-									color = {
-										255,
-										214,
-										214,
-										73,
-									},
-									pct = 1,
-								},
-								{
-									color = {
-										255,
-										214,
-										214,
-										73,
-									},
-									pct = 25,
-								},
-								{
-									color = {
-										255,
-										248,
-										255,
-										15,
-									},
-									pct = 100,
-								},
-							},
-							max = {
-								kind = "fixed",
-								value = 100,
-							},
-							payload = "color",
-							scale = "percent",
-						},
+						body = "setup({\
+    color_empty = {255, 172, 40 , 40},\
+    color_low = {255, 255, 188, 49},\
+    color_full_blitz = {255, 248, 255, 15}\
+})\
+if not (sources.player_1 and sources.player_1.blitz) then return nil end\
+if sources.player_1.blitz.uses_charges then\
+    local blitz_count_percent = sources.player_1.blitz.count_percent\
+    if blitz_count_percent < 1 then\
+        color = state.color_empty\
+    elseif blitz_count_percent < 25 then\
+        color = state.color_low\
+    else\
+        color = state.color_full_blitz\
+    end\
+else\
+    color = state.color_full_blitz\
+end",
+						kind = "code",
 					},
 					material = {
-						body = "local rechargable = sources.player_2 and sources.player_2.blitz and sources.player_2.blitz.is_refilling\
+						body = "local blitz_rechargable = sources.player_1 and sources.player_1.blitz and sources.player_1.blitz.is_refilling\
+local player_is_psyker = sources.player_1 and sources.player_1.identity and (sources.player_1.identity.id == \"psyker\")\
 \
-if rechargable then\
+if blitz_rechargable then\
     -- Lightning Bolt\
     material = \"content/ui/materials/icons/presets/preset_11\"\
+elseif player_is_psyker then\
+    -- Specific Psyker Blitz Icon\
+    if sources.player_1 and sources.player_1.blitz then\
+        material = \"content/ui/materials/icons/throwables/hud/\"..sources.player_1.blitz.id\
+    end\
 else\
     -- Grenade\
     material = \"content/ui/materials/hud/interactions/icons/grenade\"\
@@ -644,7 +615,7 @@ end\
 									lhs = {
 										field = "blitz.uses_charges",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 										value = "uses",
 									},
 									op = "true",
@@ -654,7 +625,7 @@ end\
 									lhs = {
 										field = "blitz.count",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "<",
 									rhs = {
@@ -667,7 +638,7 @@ end\
 									lhs = {
 										field = "blitz.count",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "changed",
 								},
@@ -676,7 +647,7 @@ end\
 									lhs = {
 										field = "blitz.uses_charges",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 										value = "uses",
 									},
 									op = "true",
@@ -729,7 +700,7 @@ end\
 					text = {
 						field = "equipment.ammo_reserve_percent",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -739,7 +710,7 @@ end\
 									lhs = {
 										field = "equipment.ranged_uses_ammo",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -794,7 +765,7 @@ end\
 							current = {
 								field = "equipment.ammo_reserve_percent",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = 0,
 							},
 							list = {
@@ -851,7 +822,7 @@ end\
 									lhs = {
 										field = "equipment.ranged_uses_ammo",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -869,7 +840,7 @@ end\
 									lhs = {
 										field = "equipment.ranged_uses_ammo",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -878,7 +849,7 @@ end\
 									lhs = {
 										field = "equipment.ammo_reserve_percent",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "<",
 									rhs = {
@@ -928,7 +899,7 @@ end\
 							current = {
 								field = "status.toughness_percent",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = 0,
 							},
 							list = {
@@ -1074,7 +1045,7 @@ end\
 									lhs = {
 										field = "state.downed",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "false",
 								},
@@ -1083,7 +1054,7 @@ end\
 									lhs = {
 										field = "status.toughness",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "<",
 									rhs = {
@@ -1130,12 +1101,12 @@ end\
 					text = {
 						field = "status.health",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					text3 = {
 						field = "status.health_max",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -1184,7 +1155,7 @@ end\
 							current = {
 								field = "state.disabled",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = false,
 							},
 							list = {
@@ -1227,7 +1198,7 @@ end\
 					current = {
 						field = "status.health_percent",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					max = {
 						kind = "fixed",
@@ -1235,7 +1206,7 @@ end\
 					segments = {
 						field = "status.wounds_max",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -1254,7 +1225,7 @@ end\
 									lhs = {
 										field = "state.downed",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -1294,12 +1265,12 @@ end\
 					current = {
 						field = "status.corruption_percent",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					segments = {
 						field = "status.wounds_max",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -1359,7 +1330,7 @@ end\
 							current = {
 								field = "status.health_percent",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = false,
 							},
 							list = {
@@ -1423,7 +1394,7 @@ end\
 							current = {
 								field = "state.downed",
 								kind = "source",
-								source = "player_2",
+								source = "player_1",
 								value = false,
 							},
 							list = {
@@ -1461,7 +1432,7 @@ end\
 									lhs = {
 										field = "status.health_percent",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "changed",
 								},
@@ -1470,7 +1441,7 @@ end\
 									lhs = {
 										field = "state.requires_help",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -1479,7 +1450,7 @@ end\
 									lhs = {
 										field = "status.health",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "<",
 									rhs = {
@@ -1492,7 +1463,7 @@ end\
 									lhs = {
 										field = "status.wounds",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "==",
 									rhs = {
@@ -1544,7 +1515,7 @@ end\
 									lhs = {
 										field = "status.wounds",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "==",
 									rhs = {
@@ -1591,25 +1562,22 @@ end\
 					color = {
 						field = "identity.slot_color",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					text = {
 						field = "identity.text_icon",
 						kind = "source",
-						source = "player_2",
-					},
-					text2 = {
-						kind = "fixed",
+						source = "player_1",
 					},
 					text3 = {
 						field = "profile.name",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					text5 = {
 						field = "profile.total_level",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -1628,7 +1596,7 @@ end\
 									lhs = {
 										field = "status.health_percent",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "changed",
 								},
@@ -1637,7 +1605,7 @@ end\
 									lhs = {
 										field = "status.corruption_percent",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = ">=",
 									rhs = {
@@ -1650,7 +1618,7 @@ end\
 									lhs = {
 										field = "state.requires_help",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -1659,7 +1627,7 @@ end\
 									lhs = {
 										field = "status.health",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "<",
 									rhs = {
@@ -1672,7 +1640,7 @@ end\
 									lhs = {
 										field = "status.wounds",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "==",
 									rhs = {
@@ -1685,7 +1653,7 @@ end\
 									lhs = {
 										field = "status.toughness",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "<",
 									rhs = {
@@ -1698,7 +1666,7 @@ end\
 									lhs = {
 										field = "state.downed",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "false",
 								},
@@ -1707,7 +1675,7 @@ end\
 									lhs = {
 										field = "state.alive",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "changed",
 								},
@@ -1726,11 +1694,11 @@ end\
 			style = {
 				segment_order = {
 					1,
-					2,
 					3,
 					4,
 					5,
 				},
+				segment_size = 150,
 				shadow = true,
 				size = {
 					500,
@@ -1740,11 +1708,9 @@ end\
 			type = "text",
 			values = {
 				mode = "fixed",
-				mode2 = "fixed",
 				mode3 = "fixed",
 				mode5 = "fixed",
 				text = "Text",
-				text2 = " ",
 				text4 = " -  ",
 				value_mode = "chain",
 			},
@@ -1755,7 +1721,7 @@ end\
 					text = {
 						field = "profile.account_name",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					visible = {
 						conditions = {
@@ -1816,7 +1782,7 @@ end\
 									lhs = {
 										field = "state.requires_help",
 										kind = "source",
-										source = "player_2",
+										source = "player_1",
 									},
 									op = "true",
 								},
@@ -1852,8 +1818,8 @@ end\
 		},
 	},
 	offset = {
-		7,
-		120,
+		18,
+		-277,
 	},
 	opacity = {
 		kind = "fixed",
@@ -1862,7 +1828,7 @@ end\
 	save_name = "owo_ally_icons",
 	scale_anchor = "origin",
 	screen_anchor = "left",
-	summary = "Contextual Icons indicating imminent danger and available equipment",
+	summary = "Contextual Icons indicating imminent danger and available equipment.",
 	tags = {
 		"ally",
 		"team",
@@ -1870,7 +1836,7 @@ end\
 	transition = {
 		fade_out = 0.25,
 	},
-	version = 4,
+	version = 6,
 	visible = {
 		conditions = {
 			rows = {
@@ -1879,7 +1845,7 @@ end\
 					lhs = {
 						field = "state.alive",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					op = "true",
 				},
@@ -1888,7 +1854,7 @@ end\
 					lhs = {
 						field = "state.bot",
 						kind = "source",
-						source = "player_2",
+						source = "player_1",
 					},
 					op = "false",
 				},

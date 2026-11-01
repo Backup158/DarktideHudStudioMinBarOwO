@@ -12,23 +12,9 @@ mod.on_all_mods_loaded = function()
     return
   end
 
-  -- register our blocks here
-  hud_studio.register_blocks(
-    -- we are passing our mod (my_dps_mod) as the first parameter.
-    -- HUD Studio will use this to get your mod's name and stash your blocks
-    mod,
-
-    -- the second parameter is a table that expects your name (as the author) and the blocks array
-    {
-      author = "Backup158",
-      blocks = {
-        -- one path per block
-        "scripts/mods/hud_studio_owo/blocks/owo_player_only_panel",
-        "scripts/mods/hud_studio_owo/blocks/owo_near_crosshair",
-        "scripts/mods/hud_studio_owo/blocks/owo_ammo",
-        "scripts/mods/hud_studio_owo/blocks/owo_blitz_box_below_max",
-        "scripts/mods/hud_studio_owo/blocks/owo_player_panel_icons_and_progress_bars",
-        "scripts/mods/hud_studio_owo/blocks/owo_ally_icons",
-    },
-  })
+  -- Registers all blocks dynamically
+  local blocks = hud_studio and hud_studio.register_blocks and mod:io_dofile("hud_studio_owo/hud_studio_blocks/hud_studio_blocks")
+	if blocks then
+		hud_studio.register_blocks(mod, blocks)
+	end
 end

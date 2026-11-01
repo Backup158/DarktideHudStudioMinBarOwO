@@ -14,7 +14,7 @@ return {
 	label = "OwO Blitz Box (Below Max)",
 	library_label = "OwO Blitz Box (Below Max)",
 	localizations = {},
-	mod_version = 2,
+	mod_version = 3,
 	name = "owo_blitz_box_below_max",
 	nodes = {
 		{
@@ -606,7 +606,7 @@ return {
 	transition = {
 		fade_out = 0.20000000000000001,
 	},
-	version = 4,
+	version = 6,
 	visible = {
 		conditions = {
 			rows = {
