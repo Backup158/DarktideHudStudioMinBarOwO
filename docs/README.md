@@ -261,8 +261,11 @@ Appears if alive and not a bot
     - [ODO] Numerical %
 - Blitz used
     - If has charges and just used (when < 2 charges), appear and linger
-    - Uses a lightning bolt icon if it recharges, grenade icon otherwise.
-    - Yellow normally, darker yellow when at 1, and dark red at 0
+    - Icon depends on context.
+        - Lightning bolt: If it recharges.
+        - Psyker blitz: If it doesn't recharge and the player is a Psyker.
+        - Grenade icon: It doesn't recharge, and the player is normal.
+    - Yellow normally, orange when < 25% (usually when you just have 1), and dark red at 0
     - [ODO] Numerical count/max
 - Ability Icon
     - Fades in when charging, appearing at 80%, and fully shows at 100% before fading out

@@ -13,6 +13,7 @@
 - Ally Icon Blitz display supports more cases
     - When playing as a Psyker and it's not rechargable, shows the blitz icon (which is a skull with stuff).
     - It'll appear and be yellow when shown OD. The empty space felt a bit weird when everything is so close.
+- Ally Icon Blitz color is orange when at 1 instead of dark yellow. It was hard to make out.
 ## Fix
 - Stimm logic check was failing for allies on last wound
 
