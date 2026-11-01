@@ -5,31 +5,54 @@ Add-on for [HUD Studio](https://www.nexusmods.com/warhammer40kdarktide/mods/1263
 # Description
 Library of HUD Studio blocks with basic information hidden until needed (or demanded). Typically bars with numbers and color-coded icons.
 
-Just installing this won't change anything; this is just a resource for you to use with HUD Studio.
+**Just installing this won't change anything; this is just a resource for you to use with HUD Studio.**
 
 ![player hud with most](./assets/images/owo_hud_show_all.png)
 
 ![player panel with full load and holding reload](./assets/images/owo_hud_player_panel_ammo_update.png)
 
-Now I will yap about design. Skip to the next headings if you want.
+Now I will yap about design. Feel free to skip to the next headings.
 
-I am a big fan of contextual HUDs with minimal intrusion, and I generally will prioritize immersion over small gameplay benefits. However, there's a tricky balance between having the information you need and having too many things on the screen too often, and this balance can shift depending on experience and rustiness (e.g. Knowing roughly how much stamina drains, but being less precise with this after a long break). Anyways, that balance can be tipped by a lot of information that's good to know, but not all the time. One thing that annoyed me in Space Marine 2 was having the health bar on the screen. If it was always off, knowing when to stimm harder to nail down, but if it was always on, it's annoyingly sitting there, taunting me! The contextual display helped, but that specific case would show it any time you were in combat, even if at full health, and I *really* dislike how large it is.
+I am a big fan of contextual HUDs with minimal intrusion, and I generally will prioritize immersion over small gameplay benefits. However, there's a tricky balance between having the information you need and having too many things on the screen too often, and this balance can shift depending on experience and rustiness (e.g. Knowing roughly how much stamina drains, but being less precise with this after a long break). Anyways, that balance is especially tricky with information that's good to know, but not all the time. One thing that annoyed me in Space Marine 2 was having the health bar on the screen. If it was always off, knowing when to stimm harder to nail down, but if it was always on, it's annoyingly sitting there, taunting me! The contextual display helped, but that specific case would show it any time you were in combat, even if at full health, and I *really* dislike how large it is. My preference is pretty niche, so of course none of the options provided by Saber were fully satisfactory for me. Luckily here, we have an entire customizable HUD to work with!
 
 So if I'm not satisfied with Space Marine 2's HUD, what do I like? Tactical shooters. Well, not strictly tactical, but generally shooters leaning towards grounded realism. Simple colors. Contrast to be noticeable when needed. Hiding elements when they're not important, but reappearing in context. A hotkey to show additional information. That's the vibe I like, especially the hotkey. 
 
 Let's look at healthbars. I only need to know my health when I'm taking damage or if I'm dangerously low, and even that last part is debatable since I'd know with the first part. But only appearing on context isn't great either. What if I fought for like 10 minutes before this downtime, and I have a heal. Do I use it now? I remember being low, but was I healed without noticing? What if I just misremembered? Use the hotkey to show more and boom, problem solved. It's also as if your character is taking this time to check up on all their equipment, represented by the HUD appearing.
 
+As mentioned above, I prefer immersion over minor benefits. For example, knowing you have 23% ability charge is technically more useful than just knowing it's <80%, but I kind of just... don't care. That stays out of the way until it's about relevant.
+
 And shoutout to Ring HUD. Great mod. I'd still be using it if I liked... rings...
 
 # Installation
 I assume you know how to install mods. If not, here's the [guide for manual installation](https://dmf-docs.darkti.de/#/installing-mods).
+
+HUD Studio mods don't add anything to your screen by themselves - you need to open the HUD Studio editor, open the Library, and pick which elements you want. HUD elements in the mod are called **Blocks**.
 1. Install [HUD Studio](https://www.nexusmods.com/warhammer40kdarktide/mods/1263)
 2. Install this mod (anywhere in the load order)
-3. Open the game and load a character
-4. Open the HUD Studio menu (set keybind in Mod Options)
-5. Import blocks from this mod's library
+3. In-game, go to **Settings > Mod Settings > HUD Studio**
+4. Bind a key to the **Toggle Editor** setting
+5. Close the settings, and **in the Meatgrinder / Hub**, press the key you just bound to open the editor
+6. In the **Blocks** panel that just opened, at the top, click the **Library** button
+7. On the left-hand side of the library, click on **HUD Studio - Opposition within Oligarchy, Hussies Under Duress (OwO HUD)**
 
-Move and edit them to your heart's desire!
+From there, you will see a listing of this mod's HUD elements - have a read at what's available, pick and choose which ones you like, and add them to your screen (Canvas) by clicking on 'Add To Canvas'. Move and edit them to your heart's desire!
+
+![HUD Studio block library](./assets/images/hud_studio_block_library.webp)
+
+The **Read From** section selects which player's information is being used in the selected block.
+
+## Disabling the Vanilla HUD Elements 
+This is designed to be used instead of the vanilla HUD. I recommend you disable the information that would be redundant, depending on what you use. For example, all the player/ally panels if you use the OwO Player Paenl and OwO Ally Icons Highlight
+1. Open the HUD Studio editor using the keybind
+2. In the Blocks panel, look for the side-toolbar near the top of the panel
+3. Click on the Darktide D icon to open the vanilla HUD menu
+4. Click on the elements you wish to disable
+
+![HUD Studio entering the menu to disable vanilla elements](./assets/images/hud_studio_toggle_vanilla_1.webp)
+
+![HUD Studio disable vanilla elements](./assets/images/hud_studio_toggle_vanilla_2.webp)
+
+For more information on how HUD Studio plugins work, take a look at [HUD Studio's Nexus Page](https://www.nexusmods.com/warhammer40kdarktide/mods/1263).
 
 ![you don't want to know](./assets/images/hud_studio_owo_banner.png)
 
