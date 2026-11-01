@@ -7,6 +7,12 @@
 - Hub Player Info
     - A standalone version of the portrait from Ally Icons Highlight.
     - Easier to add into the old one or on its own for your player panel.
+- Preview screenshots for my blocks
+## Changes
+- Many HUD Studio versions came out between this and my previous version. Some things behind the scenes were migrated, specifically what, I don't even know.
+- Ally Icon Blitz display supports more cases
+    - When playing as a Psyker and it's not rechargable, shows the blitz icon (which is a skull with stuff).
+    - It'll appear and be yellow when shown OD. The empty space felt a bit weird when everything is so close.
 ## Fix
 - Stimm logic check was failing for allies on last wound
 
