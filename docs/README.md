@@ -98,7 +98,7 @@ Elements marked [ODO] only appear when using the hotkey.
         - Havoc players can suffer because isn't that what you want???
         - lol just kidding, you can open the code and edit those thresholds if you'd rather have it earlier/later.
 
-### Player Panel Icons and Progress
+### Player Panel - Icons and Progress
 Alternative version of player panel with no text, focusing on cooldown availability. These can appear on demand, but note that some of them will still be hidden when the value is high enough (such as Stamina >= 50% still being hidden).
 
 From left to right, top to bottom:
@@ -219,7 +219,7 @@ Peril from here and in the Player Panel bar:
 
 ![peril](./assets/images/owo_hud_peril.png)
 
-### Ally Panel Icons
+### Ally Icons
 Appears if alive and not a bot
 
 ![ally panel](./assets/images/owo_hud_ally_panel_icons.png)
@@ -298,6 +298,20 @@ Appears if alive and not a bot
 *Ally on their last wound, and ally downed.*
 
 ![Ally Panel shown for the whole team](./assets/images/owo_hud_ally_panel_show.png)
+
+### Ally Icons Highlight
+Alternative of Ally Icons. It's essentially an alternative layout. Here's the differences:
+- Toughness and Health icons increased in size, becoming the focus of the panel.
+- Equipment is still under the health bar detail.
+    - Equipment and Stimms are closer together.
+    - Ability icon is bigger, and the count/progress is on the side now.
+- In the Mourningstar, it will show the player's insignia, portrait, and frame.
+    - [ODO] The same player name info will appear.
+    - [ODO] Blitz, Ability, and both weapons.
+
+![Ally Icons Highlight](./assets/images/owo_ally_icons_highlight.png)
+
+![Ally Icons Highlight Hub Mode](./assets/images/owo_hud_ally_icons_highlight_hub_mode.png)
 
 # Other Pictures
 ![recolorstimms](./assets/images/owo_hud_recolorstimms.png)
