@@ -83,7 +83,7 @@ Elements marked [ODO] only appear when using the hotkey.
 - Stimm
     - Appears if it's a med stimm and someone on the team is at 1 wound
     - Color-coded based currently held stimm
-        - Uses colors from RecolorStimms if you have that installed
+        - Uses colors from **RecolorStimms** if you have that installed
         - To use vanilla colors, duplicate the block --> go to this node --> Rectangle Style --> Color --> Change "Code" to "Data Source"
     - Hive Scumm have to check OD. The audio cue is enough for me.
 - Pocketable
@@ -143,11 +143,19 @@ From left to right, top to bottom:
     - I have it like that since it'd activate for other Stimms, so this would cover peril for Psykers
     - If you want both, remove the condition, then move this down, then move the block up so this one isn't offscreen (or peril)
 
+*Holding hotkey to see health/toughness, while ability is active.*
+
 ![player icon ability used and health/armor force shown](./assets/images/owo_hud_player_icon_ability_and_forced_health_armor.png)
+
+*Ability and stimm ready while running low on stamina.*
 
 ![player icon ability ready with low stamina](./assets/images/owo_hud_player_icon_ability_ready_low_stamina.png)
 
+*Ability is ready and Hives Cum stimm is active.*
+
 ![player icon ability ready and stimm used](./assets/images/owo_hud_player_icon_ability_ready_stimm_used.png)
+
+*Icons for ability ready and Hives Cum stimm recharging.*
 
 ![player icon ability ready and stimm recharging](./assets/images/owo_hud_player_icon_ability_ready_stimm_recharging.png)
 
@@ -169,11 +177,17 @@ These appear on hotkey and inspecting the relevant weapon. All of these show val
 - Melee Special
     - No additional conditions
 
-There are disabled options to show the raw numbers.
+There are disabled options which show the raw numbers.
+
+*Ammo report on inspect.*
 
 ![player panel ammo inspect](./assets/images/owo_hud_ammo_inspect.png)
 
+*Holding reload to view ammo.*
+
 ![player panel ammo reload](./assets/images/owo_hud_ammo_reload.png)
+
+*Contextual special ammo indicator.*
 
 ![player panel ammo special](./assets/images/owo_hud_ammo_special.png)
 
@@ -194,10 +208,12 @@ All will appear on holding hotkey T
 - Blitz recharge numerical
     - Same and also disabled
 
+*Blitz inspection.*
+
 ![blitz showing](./assets/images/owo_blitz_count.png)
 
 ### Near Crosshair
-Low opacity numbers for a quick glance while fighting. These don't have any hotkeys since I don't really want to see these outside of their respective context.
+Low opacity numbers for a quick glance while fighting. These don't have any hotkeys since I don't really want to see these outside of their respective context. Note that by default, these are *very* subtle. I like it that way, but you may want to raise the opacity.
 - Dodge count / max
     - Only appears when at <= 1
     - Turns red as you go more negative
@@ -213,9 +229,11 @@ Low opacity numbers for a quick glance while fighting. These don't have any hotk
     - I put these in the same place for melee and ranged
     - One is orange and one is blue. I forgot which is which but you can also just look at the thing in your hand
 
+*Weapon heat below the crosshair.*
+
 ![weapon heat](./assets/images/owo_hud_crosshair_heat.png)
 
-Peril from here and in the Player Panel bar:
+*Peril from here and in the Player Panel bar.*
 
 ![peril](./assets/images/owo_hud_peril.png)
 
@@ -309,9 +327,15 @@ Alternative of Ally Icons. It's essentially an alternative layout. Here's the di
     - [ODO] The same player name info will appear.
     - [ODO] Blitz, Ability, and both weapons.
 
+*Detailed default view for a Psyker.*
+
 ![Ally Icons Highlight](./assets/images/owo_ally_icons_highlight.png)
+
+*Detailed view in the Mourningstar.*
 
 ![Ally Icons Highlight Hub Mode](./assets/images/owo_hud_ally_icons_highlight_hub_mode.png)
 
 # Other Pictures
+*RecolorStimms compatibility*
+
 ![recolorstimms](./assets/images/owo_hud_recolorstimms.png)
