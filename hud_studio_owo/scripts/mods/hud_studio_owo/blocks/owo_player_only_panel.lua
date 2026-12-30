@@ -16,7 +16,7 @@ return {
 	library_label = "OwO Player only Panel",
 	localizations = {},
 	member_id = "owo_player_only_panel",
-	mod_version = 9,
+	mod_version = 10,
 	name = "owo_player_only_panel",
 	nodes = {
 		{
@@ -1199,7 +1199,7 @@ visible = (\
 					55,
 				},
 				transition = {
-					fade_out = 0.40000000000000002,
+					fade_out = 0.80000000000000004,
 					linger = 0.20000000000000001,
 				},
 			},
