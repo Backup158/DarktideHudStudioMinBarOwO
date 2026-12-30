@@ -11,7 +11,7 @@ return {
 	library_label = "OwO Ally Icons Highlight",
 	localizations = {},
 	member_id = "owo_ally_icons_highlight",
-	mod_version = 15,
+	mod_version = 16,
 	name = "owo_ally_icons_highlight",
 	nodes = {
 		{
@@ -696,11 +696,111 @@ end",
 					},
 				},
 			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
 			id = "ability_detail",
 			label = "Ability Detail",
 			offset = {
-				-1432,
-				293,
+				-1424,
+				301,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					45,
+					45,
+				},
+				transition = {
+					fade_out = 0.20000000000000001,
+					linger = 0.10000000000000001,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					color = {
+						kind = "fixed",
+					},
+					material = {
+						field = "ability.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					opacity = {
+						kind = "thresholds",
+						thresholds = {
+							current = {
+								field = "ability.progress_percent_to_next_charge",
+								kind = "source",
+								source = "player_1",
+								value = 0,
+							},
+							list = {
+								{
+									number = 0.25,
+									pct = 0,
+								},
+								{
+									number = 0.5,
+									pct = 50,
+								},
+								{
+									number = 0.75,
+									pct = 80,
+								},
+								{
+									number = 1,
+									pct = 100,
+								},
+							},
+							max = {
+								kind = "fixed",
+								value = 100,
+							},
+							payload = "number",
+							scale = "percent",
+						},
+					},
+					shift = {
+						kind = "fixed",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "ability_detail_hub",
+			label = "Ability Detail (Hub)",
+			offset = {
+				-1431,
+				278,
 			},
 			style = {
 				color = {
@@ -799,6 +899,56 @@ end",
 			values = {
 				material = "sa:",
 			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.secondary.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "2nd_ability_icon_detail_hub",
+			label = "2nd Ability Icon Detail (Hub)",
+			offset = {
+				-1463,
+				319,
+			},
+			style = {
+				color = {
+					255,
+					248,
+					255,
+					15,
+				},
+				size = {
+					45,
+					45,
+				},
+			},
+			type = "rect",
+			values = {},
 		},
 		{
 			callbacks = {
@@ -1035,106 +1185,6 @@ end\
 			values = {
 				material = "content/ui/materials/hud/interactions/icons/grenade",
 			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "ability.secondary.icon",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			gamemodes = {
-				mourningstar = true,
-			},
-			id = "2nd_ability_icon_detail_hub",
-			label = "2nd Ability Icon Detail (Hub)",
-			offset = {
-				-1463,
-				319,
-			},
-			style = {
-				color = {
-					255,
-					248,
-					255,
-					15,
-				},
-				size = {
-					45,
-					45,
-				},
-			},
-			type = "rect",
-			values = {},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "blitz.icon",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			gamemodes = {
-				mourningstar = true,
-			},
-			id = "blitz_icon_detail_hub_copy",
-			label = "Blitz Icon Detail (Hub)",
-			offset = {
-				-1455,
-				327,
-			},
-			style = {
-				color = {
-					255,
-					248,
-					255,
-					15,
-				},
-				size = {
-					45,
-					45,
-				},
-			},
-			type = "rect",
-			values = {},
 		},
 		{
 			callbacks = {
@@ -2128,8 +2178,17 @@ visible = (\
 						kind = "source",
 						source = "player_1",
 					},
+					segment_visible2 = {
+						body = "if gamemode == \"hub\" then return true end",
+						kind = "code",
+					},
 					text = {
 						field = "identity.text_icon",
+						kind = "source",
+						source = "player_1",
+					},
+					text2 = {
+						field = "profile.havoc_rank",
 						kind = "source",
 						source = "player_1",
 					},
@@ -2265,11 +2324,14 @@ visible = (\
 				249,
 			},
 			style = {
+				hide_when2 = "zero",
+				prefix2 = "  ",
 				prefix5 = "  ",
 				segment_order = {
 					1,
 					3,
 					5,
+					2,
 				},
 				segment_size = 150,
 				shadow = true,
@@ -2281,6 +2343,7 @@ visible = (\
 			type = "text",
 			values = {
 				mode = "fixed",
+				mode2 = "fixed",
 				mode3 = "fixed",
 				mode5 = "fixed",
 				value_mode = "chain",
@@ -2462,6 +2525,56 @@ visible = (\
 			callbacks = {
 				value = {
 					material = {
+						field = "blitz.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "blitz_icon_detail_hub_copy",
+			label = "Blitz Icon Detail (Hub)",
+			offset = {
+				-1455,
+				327,
+			},
+			style = {
+				color = {
+					255,
+					248,
+					255,
+					15,
+				},
+				size = {
+					45,
+					45,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
 						field = "profile.portrait",
 						kind = "source",
 						source = "player_1",
@@ -2551,14 +2664,13 @@ visible = (\
 						body = "setup({\
     needs_help_color = {\
         danger = {255, 255, 57, 57},\
-        corrupting = {177, 137, 56, 199},\
-        dark_fade = {177, 0, 0, 0},\
-        light_fade = {177, 255, 255, 255},\
+        corrupting = {211, 137, 56, 199},\
+        dark_fade = {211, 0, 0, 0},\
+        light_fade = {211, 255, 255, 255},\
     }\
 })\
 \
-local requires_help_1 = sources.player_1.state.requires_help\
-if requires_help_1 then\
+if sources.player_1.state.requires_help then\
     -- See the materials page\
     if sources.player_1.state.grabbed then\
         color = state.needs_help_color.light_fade\
@@ -2579,7 +2691,8 @@ if requires_help_1 then\
     else\
         color = state.needs_help_color.danger\
     end\
-end",
+end\
+",
 						kind = "code",
 					},
 					material = {
@@ -2587,8 +2700,10 @@ end",
 setup({\
     needs_help_icon = {\
         grabbed = \"content/ui/materials/icons/portraits/minion_portraits/chaos_spawn_portrait\",\
-        consumed = \"content/ui/materials/icons/portraits/minion_portraits/beast_of_nurgle_portrait\",\
-        mutant_charged = \"content/ui/materials/icons/portraits/minion_portraits/chaos_mutant_portrait\",\
+        -- consumed = \"content/ui/materials/icons/portraits/minion_portraits/beast_of_nurgle_portrait\",\
+        consumed = \"content/ui/materials/icons/circumstances/nurgle_manifestation_01\",\
+        -- mutant_charged = \"content/ui/materials/icons/portraits/minion_portraits/mutant_portrait\",\
+        mutant_charged = \
         netted = \"content/ui/materials/icons/portraits/minion_portraits/renegade_trapper_portrait\",\
         pounced = \"content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait\",\
         warp_grabbed = \"content/ui/materials/icons/portraits/minion_portraits/chaos_daemonhost_portrait\",\
@@ -2598,40 +2713,37 @@ setup({\
     }\
 })\
 ]]\
-\
--- Generated from the Condition Builder.\
-local requires_help_1 = sources.player_1.state.requires_help\
-if requires_help_1 then\
+if sources.player_1.state then\
     -- I didn't see a way to get player state as a string, then just do table access\
     -- So here's this ugly elif chain\
     -- I don't see a reason to have the states table in that case?\
     if sources.player_1.state.grabbed then\
         -- material = state.needs_help_icon.grabbed\
-        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_spawn_portrait\"\
+        return \"content/ui/materials/icons/weapons/actions/melee_hand\"\
     elseif sources.player_1.state.consumed then\
         -- material = state.needs_help_icon.consumed\
-        material = \"content/ui/materials/icons/portraits/minion_portraits/beast_of_nurgle_portrait\"\
+        return \"content/ui/materials/icons/circumstances/nurgle_manifestation_01\"\
     elseif sources.player_1.state.mutant_charged then\
         -- material = state.needs_help_icon.mutant_charged\
-        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_mutant_portrait\"\
+        return \"content/ui/materials/icons/weapons/actions/melee_hand\"\
     elseif sources.player_1.state.netted then\
         -- material = state.needs_help_icon.netted\
-        material = \"content/ui/materials/icons/portraits/minion_portraits/renegade_trapper_portrait\"\
+        return \"content/ui/materials/icons/weapons/actions/smiter\"\
     elseif sources.player_1.state.pounced then\
         -- material = state.needs_help_icon.pounced\
-        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait\"\
+        return \"content/ui/materials/icons/circumstances/hunting_grounds_01\"\
     elseif sources.player_1.state.warp_grabbed then\
         -- material = state.needs_help_icon.warp_grabbed\
-        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_daemonhost_portrait\"\
+        return \"content/ui/materials/icons/difficulty/flat/difficulty_skull_auric\"\
     elseif sources.player_1.state.hogtied then\
         -- material = state.needs_help_icon.hogtied\
-        material = \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\"\
+        return \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\"\
     elseif sources.player_1.state.being_revived then\
         -- material = state.needs_help_icon.being_revived\
-        material = \"content/ui/materials/hud/interactions/icons/help\"\
-    else\
+        return \"content/ui/materials/hud/interactions/icons/help\"\
+    elseif sources.player_1.state.requires_help then\
         -- material = state.needs_help_icon.default\
-        material = \"content/ui/materials/icons/player_states/incapacitated\"\
+        return \"content/ui/materials/icons/player_states/incapacitated\"\
     end\
 end\
 ",
@@ -2666,24 +2778,24 @@ end\
 			id = "needs_help_enable_in_variables_if_not_using_bdi",
 			label = "Needs Help (Enable in Variables if not using BDI)",
 			offset = {
-				-1565,
-				269,
+				-1550,
+				280,
 			},
 			style = {
 				color = {
-					177,
 					255,
-					255,
-					255,
+					244,
+					0,
+					0,
 				},
 				size = {
-					75,
-					75,
+					45,
+					45,
 				},
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait",
+				material = "content/ui/materials/icons/weapons/actions/smiter",
 			},
 		},
 	},

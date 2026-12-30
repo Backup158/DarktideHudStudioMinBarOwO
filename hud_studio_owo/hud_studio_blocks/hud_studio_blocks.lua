@@ -177,7 +177,7 @@ return false",
 else\
     -- Sister with ability and no 2nd ability. Shift left to fill gap.\
     if vars.shift_left_if_empty_space then\
-        if not has_blitz and not uses_ammo then\
+        if (not has_blitz) and (not uses_ammo) then\
             return {-35 + -30, 0}\
         elseif has_blitz and uses_ammo then\
             return {0, 0}\

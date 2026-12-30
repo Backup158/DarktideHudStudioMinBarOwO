@@ -50,6 +50,7 @@
         - Ex. A Psyker with a staff will not have ammo appear, so that area is left blank when force shown
         - Does not shift by default; change in the variables
         - In this case, I think it's better to keep things aligned so it's immediately clear what's available
+    - Shows current Havoc rank in the name while on the Mourningstar
 ## Changed
 - Player Only Panel
     - Peril is no longer Psyker only
