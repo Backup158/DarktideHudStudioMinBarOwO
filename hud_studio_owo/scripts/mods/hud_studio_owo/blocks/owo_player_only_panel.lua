@@ -16,7 +16,7 @@ return {
 	library_label = "OwO Player only Panel",
 	localizations = {},
 	member_id = "owo_player_only_panel",
-	mod_version = 10,
+	mod_version = 11,
 	name = "owo_player_only_panel",
 	nodes = {
 		{
@@ -250,9 +250,8 @@ return {
 								{
 									join = "or",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -316,42 +315,8 @@ return {
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "status.health",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 30,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -430,11 +395,14 @@ return {
 								{
 									join = "or",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
+									rhs = {
+										kind = "fixed",
+										value = "t",
+									},
 								},
 							},
 						},
@@ -491,42 +459,8 @@ return {
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "status.health",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 30,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -626,42 +560,8 @@ return {
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "status.health",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 30,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -832,11 +732,14 @@ return {
 								{
 									join = "or",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
+									rhs = {
+										kind = "fixed",
+										value = "t",
+									},
 								},
 							},
 						},
@@ -984,11 +887,14 @@ return {
 								{
 									join = "or",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
+									rhs = {
+										kind = "fixed",
+										value = "t",
+									},
 								},
 							},
 						},
@@ -1081,9 +987,8 @@ return {
 								{
 									join = "or",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 									rhs = {
@@ -1160,7 +1065,7 @@ return {
 -- Generated from the Condition Builder.\
 local is_ready_1 = sources.player_1.ability.is_ready\
 local progress_percent_to_next_charge_2 = sources.player_1.ability.progress_percent_to_next_charge\
-local held_3 = sources.keys.t.held\
+local held_3 = vars.hotkey_held\
 local resource_4 = sources.player_1.ability.resource_pool and sources.player_1.ability.resource_pool.resource\
 local decreased_4 = anim.decreased(state, \"faith_bar_sister_only_visible_4\", resource_4)\
 local resource_5 = sources.player_1.ability.resource_pool and sources.player_1.ability.resource_pool.resource\
@@ -1223,9 +1128,8 @@ visible = (\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 									rhs = {
@@ -1316,6 +1220,7 @@ visible = workspace.check_deployable_visibility(sources.player_1)",
 				},
 			},
 			type = "rect",
+			update_rate = "data",
 			values = {},
 		},
 		{
@@ -1398,6 +1303,51 @@ color = workspace.get_stim_color(sources.player_1)",
 				value = false,
 			},
 			id = "teammate_on_last_wound",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "hotkey_held",
+			type = "bool",
+		},
+		{
+			binding = {
+				body = "-- Generated from the Condition Builder.\
+local health_1 = sources.player_1.status.health\
+local changed_1 = anim.changed(state, \"block_variable_3/case.1_1\", health_1)\
+local health_percent_2 = sources.player_1.status.health_percent\
+local hotkey_held_3 = vars.hotkey_held\
+value = (\
+    changed_1\
+    or (tonumber(health_percent_2) ~= nil and tonumber(health_percent_2) < 30)\
+    or (hotkey_held_3 and hotkey_held_3 ~= 0)\
+    or (workspace.player_1_is_holding_heal())\
+) and true or false",
+				kind = "code",
+				value = false,
+			},
+			id = "show_health_detail",
 			type = "bool",
 		},
 	},

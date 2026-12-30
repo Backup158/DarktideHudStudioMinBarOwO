@@ -25,7 +25,7 @@ local deployable_id = tostring(given_player_source and given_player_source.pocke
 --     Medical crate\
 --     Show if teammates are missing the amount it can heal (not accounting for Field Improv corruption)\
 --     by default, that's 500, but I like setting the threshold to around 400\
-if (deployable_id == \"med_crate_pocketable\") then\
+if (deployable_id == \"medical_crate_pocketable\") then\
     local allied_missing_health = 0\
     -- Check each team member to find total missing hp\
     for ally_iterator = 1, 4 do\
@@ -343,6 +343,32 @@ return {shift_left_amount, 0}",
 				},
 			},
 			setup = "",
+		},
+		{
+			body = "if sources.player_1 then\
+    -- Heal Stimm\
+    if sources.player_1.stimms and sources.player_1.stimms.stimm_is_equipped and (sources.player_1.stimms.id == \"syringe_corruption_pocketable\") then\
+        return true\
+    end\
+    \
+    -- Medipack\
+    if sources.player_1.pocketables and sources.player_1.pocketables.deployable_is_equipped and (sources.player_1.pocketables.id == \"medical_crate_pocketable\") then\
+        return true\
+    end\
+end\
+return false",
+			exported = true,
+			name = "player_1_is_holding_heal",
+			params = {},
+			rate = "data",
+			returns = {
+				{
+					description = "Is holding healing item",
+					type = "boolean",
+				},
+			},
+			setup = "",
+			shared = true,
 		},
 	},
 	generated_by = "hud_studio",

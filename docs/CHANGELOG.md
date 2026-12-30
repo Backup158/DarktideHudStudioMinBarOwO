@@ -54,12 +54,15 @@
 ## Changed
 - Player Only Panel
     - Peril is no longer Psyker only
+    - Health bar and details also appear when you pull out a heal stimm or med crate
 - Near Crosshair
     - Peril is no longer Psyker only
 - Ally Icon Highlight
     - Ammo color is now dark red on empty
-    - Health icon now only appears if alive
-    - Health icon color for 15-25% health is now a darker orange, to distinguish it from 25-50%
+    - Health icon
+        - Now only appears if alive
+        - Color for 15-25% health is now a darker orange, to distinguish it from 25-50%
+    - Health icon and details also appear when you pull out a heal stimm or med crate
     - Combined toughness icon and toughness break for simplicity, which means the toughness icon will linger
     - Toughness icon now also appears when toughness regen is blocked
 - Ammo
@@ -68,6 +71,9 @@
 - Heal Stimm indicator
     - I don't think that actually worked before
     - But refactoring it ended up making it work (and it should be more efficient now)
+- Med crate indicator never worked
+    - It was checking for `med_crate_pocketable` instead of `medical_crate_pocketable`
+    - I'm going to cry
 
 TODO 
 gilded health cond for self health inc

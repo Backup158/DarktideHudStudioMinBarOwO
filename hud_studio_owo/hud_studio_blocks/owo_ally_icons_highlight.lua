@@ -11,7 +11,7 @@ return {
 	library_label = "OwO Ally Icons Highlight",
 	localizations = {},
 	member_id = "owo_ally_icons_highlight",
-	mod_version = 16,
+	mod_version = 17,
 	name = "owo_ally_icons_highlight",
 	nodes = {
 		{
@@ -320,9 +320,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -351,9 +350,8 @@ end",
 								{
 									join = "or",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -441,9 +439,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -549,9 +546,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -684,9 +680,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -704,103 +699,8 @@ end",
 			id = "ability_detail",
 			label = "Ability Detail",
 			offset = {
-				-1424,
-				301,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					255,
-					255,
-				},
-				size = {
-					45,
-					45,
-				},
-				transition = {
-					fade_out = 0.20000000000000001,
-					linger = 0.10000000000000001,
-				},
-			},
-			type = "rect",
-			values = {},
-		},
-		{
-			callbacks = {
-				value = {
-					color = {
-						kind = "fixed",
-					},
-					material = {
-						field = "ability.icon",
-						kind = "source",
-						source = "player_1",
-					},
-					opacity = {
-						kind = "thresholds",
-						thresholds = {
-							current = {
-								field = "ability.progress_percent_to_next_charge",
-								kind = "source",
-								source = "player_1",
-								value = 0,
-							},
-							list = {
-								{
-									number = 0.25,
-									pct = 0,
-								},
-								{
-									number = 0.5,
-									pct = 50,
-								},
-								{
-									number = 0.75,
-									pct = 80,
-								},
-								{
-									number = 1,
-									pct = 100,
-								},
-							},
-							max = {
-								kind = "fixed",
-								value = 100,
-							},
-							payload = "number",
-							scale = "percent",
-						},
-					},
-					shift = {
-						kind = "fixed",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			gamemodes = {
-				mourningstar = true,
-			},
-			id = "ability_detail_hub",
-			label = "Ability Detail (Hub)",
-			offset = {
-				-1431,
-				278,
+				-1433,
+				293,
 			},
 			style = {
 				color = {
@@ -857,9 +757,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -903,56 +802,6 @@ end",
 		{
 			callbacks = {
 				value = {
-					material = {
-						field = "ability.secondary.icon",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			gamemodes = {
-				mourningstar = true,
-			},
-			id = "2nd_ability_icon_detail_hub",
-			label = "2nd Ability Icon Detail (Hub)",
-			offset = {
-				-1463,
-				319,
-			},
-			style = {
-				color = {
-					255,
-					248,
-					255,
-					15,
-				},
-				size = {
-					45,
-					45,
-				},
-			},
-			type = "rect",
-			values = {},
-		},
-		{
-			callbacks = {
-				value = {
 					text = {
 						field = "blitz.count",
 						kind = "source",
@@ -982,9 +831,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -1121,9 +969,8 @@ end\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -1143,9 +990,8 @@ end\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -1209,9 +1055,8 @@ end\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -1335,9 +1180,8 @@ end\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -1520,9 +1364,8 @@ end",
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -1692,29 +1535,8 @@ end",
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -1764,29 +1586,8 @@ end",
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -1840,20 +1641,8 @@ end",
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -1907,20 +1696,8 @@ end",
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_health_detail",
 					},
 				},
 			},
@@ -2026,9 +1803,10 @@ local wounds_5 = sources.player_1.status.wounds\
 visible = (\
     (held_1 and held_1 ~= 0)\
     or changed_2\
-    or (requires_help_3 and requires_help_3 ~= 0)\
+    or (requires_help_3 and requires_help_3 ~= 0 and (not sources.player_1.state.hogtied))\
     or (tonumber(health_4) ~= nil and tonumber(health_4) < state.ally_icon_show_low_health)\
     or (tonumber(wounds_5) == 1)\
+    or (workspace.player_1_is_holding_heal())\
 ) and true or false",
 						kind = "code",
 					},
@@ -2173,251 +1951,6 @@ visible = (\
 		{
 			callbacks = {
 				value = {
-					color = {
-						field = "identity.slot_color",
-						kind = "source",
-						source = "player_1",
-					},
-					segment_visible2 = {
-						body = "if gamemode == \"hub\" then return true end",
-						kind = "code",
-					},
-					text = {
-						field = "identity.text_icon",
-						kind = "source",
-						source = "player_1",
-					},
-					text2 = {
-						field = "profile.havoc_rank",
-						kind = "source",
-						source = "player_1",
-					},
-					text3 = {
-						field = "profile.name",
-						kind = "source",
-						source = "player_1",
-					},
-					text5 = {
-						field = "profile.total_level",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "status.corruption_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">=",
-									rhs = {
-										kind = "fixed",
-										value = 50,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.requires_help",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 100,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.wounds",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.toughness",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "false",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.alive",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "effects.unkillable",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "player_name_2",
-			label = "Player Name",
-			offset = {
-				-1603,
-				249,
-			},
-			style = {
-				hide_when2 = "zero",
-				prefix2 = "  ",
-				prefix5 = "  ",
-				segment_order = {
-					1,
-					3,
-					5,
-					2,
-				},
-				segment_size = 150,
-				shadow = true,
-				size = {
-					500,
-					25,
-				},
-			},
-			type = "text",
-			values = {
-				mode = "fixed",
-				mode2 = "fixed",
-				mode3 = "fixed",
-				mode5 = "fixed",
-				value_mode = "chain",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					text = {
-						field = "profile.account_name",
-						kind = "source",
-						source = "player_1",
-					},
-					text2 = {
-						field = "profile.platform_icon",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "player_account_name_detail_2",
-			label = "Player Account Name Detail",
-			offset = {
-				-1570,
-				233,
-			},
-			style = {
-				align = "top_left",
-				color = {
-					255,
-					225,
-					220,
-					190,
-				},
-				font_size = 16,
-				segment_order = {
-					2,
-					3,
-					1,
-				},
-				shadow = true,
-				size = {
-					500,
-					15,
-				},
-			},
-			type = "text",
-			values = {
-				mode = "fixed",
-				mode2 = "fixed",
-				text = "Text",
-				text3 = " ",
-				value_mode = "chain",
-			},
-		},
-		{
-			callbacks = {
-				value = {
 					material = {
 						field = "equipment.icon",
 						kind = "source",
@@ -2432,9 +1965,8 @@ visible = (\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -2485,9 +2017,8 @@ visible = (\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -2524,8 +2055,103 @@ visible = (\
 		{
 			callbacks = {
 				value = {
+					color = {
+						kind = "fixed",
+					},
 					material = {
-						field = "blitz.icon",
+						field = "ability.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					opacity = {
+						kind = "thresholds",
+						thresholds = {
+							current = {
+								field = "ability.progress_percent_to_next_charge",
+								kind = "source",
+								source = "player_1",
+								value = 0,
+							},
+							list = {
+								{
+									number = 0.25,
+									pct = 0,
+								},
+								{
+									number = 0.5,
+									pct = 50,
+								},
+								{
+									number = 0.75,
+									pct = 80,
+								},
+								{
+									number = 1,
+									pct = 100,
+								},
+							},
+							max = {
+								kind = "fixed",
+								value = 100,
+							},
+							payload = "number",
+							scale = "percent",
+						},
+					},
+					shift = {
+						kind = "fixed",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "ability_detail_hub",
+			label = "Ability Detail (Hub)",
+			offset = {
+				-1431,
+				278,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					45,
+					45,
+				},
+				transition = {
+					fade_out = 0.20000000000000001,
+					linger = 0.10000000000000001,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.secondary.icon",
 						kind = "source",
 						source = "player_1",
 					},
@@ -2538,6 +2164,55 @@ visible = (\
 										field = "t.held",
 										kind = "source",
 										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "2nd_ability_icon_detail_hub",
+			label = "2nd Ability Icon Detail (Hub)",
+			offset = {
+				-1463,
+				319,
+			},
+			style = {
+				color = {
+					255,
+					248,
+					255,
+					15,
+				},
+				size = {
+					45,
+					45,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "blitz.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -2579,13 +2254,19 @@ visible = (\
 						kind = "source",
 						source = "player_1",
 					},
+					visible = {
+						conditions = {
+							rows = {},
+						},
+						kind = "conditions",
+					},
 				},
 			},
 			gamemodes = {
 				mourningstar = true,
 			},
-			id = "icon_hub_only",
-			label = "Icon (Hub only)",
+			id = "portrait_icon_hub",
+			label = "Portrait Icon (Hub)",
 			offset = {
 				-1559,
 				273,
@@ -2619,9 +2300,8 @@ visible = (\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
 									},
 									op = "true",
 								},
@@ -2634,8 +2314,8 @@ visible = (\
 			gamemodes = {
 				mourningstar = true,
 			},
-			id = "insignia_detail_hub_only",
-			label = "Insignia Detail (Hub only)",
+			id = "insignia_detail_hub",
+			label = "Insignia Detail (Hub)",
 			offset = {
 				-1608,
 				283,
@@ -2798,6 +2478,257 @@ end\
 				material = "content/ui/materials/icons/weapons/actions/smiter",
 			},
 		},
+		{
+			callbacks = {
+				value = {
+					color = {
+						field = "identity.slot_color",
+						kind = "source",
+						source = "player_1",
+					},
+					segment_visible2 = {
+						body = "if gamemode == \"hub\" then return true end",
+						kind = "code",
+					},
+					text = {
+						field = "identity.text_icon",
+						kind = "source",
+						source = "player_1",
+					},
+					text2 = {
+						field = "profile.havoc_rank",
+						kind = "source",
+						source = "player_1",
+					},
+					text3 = {
+						field = "profile.name",
+						kind = "source",
+						source = "player_1",
+					},
+					text5 = {
+						field = "profile.total_level",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.health_percent",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "changed",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "status.corruption_percent",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">=",
+									rhs = {
+										kind = "fixed",
+										value = 50,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.requires_help",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.health",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 100,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.wounds",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.toughness",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "state.downed",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "false",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.alive",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "changed",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										kind = "variable",
+										variable = "show_health_detail",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "player_name_2",
+			label = "Player Name",
+			offset = {
+				-1603,
+				249,
+			},
+			style = {
+				hide_when2 = "zero",
+				prefix2 = "  ",
+				prefix5 = "  ",
+				segment_order = {
+					1,
+					3,
+					5,
+					2,
+				},
+				segment_size = 150,
+				shadow = true,
+				size = {
+					500,
+					25,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				mode2 = "fixed",
+				mode3 = "fixed",
+				mode5 = "fixed",
+				value_mode = "chain",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					text = {
+						field = "profile.account_name",
+						kind = "source",
+						source = "player_1",
+					},
+					text2 = {
+						field = "profile.platform_icon",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "player_account_name_detail_2",
+			label = "Player Account Name Detail",
+			offset = {
+				-1570,
+				233,
+			},
+			style = {
+				align = "top_left",
+				color = {
+					255,
+					225,
+					220,
+					190,
+				},
+				font_size = 16,
+				segment_order = {
+					2,
+					3,
+					1,
+				},
+				shadow = true,
+				size = {
+					500,
+					15,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				mode2 = "fixed",
+				text = "Text",
+				text3 = " ",
+				value_mode = "chain",
+			},
+		},
 	},
 	offset = {
 		45,
@@ -2845,6 +2776,32 @@ end\
 				"false",
 			},
 			type = "enum",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "hotkey_held",
+			type = "bool",
 		},
 		{
 			binding = {
@@ -2970,6 +2927,22 @@ end\
 				value = false,
 			},
 			id = "teammate_on_last_wound",
+			type = "bool",
+		},
+		{
+			binding = {
+				body = "-- Generated from the Condition Builder.\
+local held_1 = sources.keys.t.held\
+local downed_2 = sources.player_1.state.downed\
+value = (\
+    (held_1 and held_1 ~= 0)\
+    or (downed_2 and downed_2 ~= 0)\
+    or (workspace.player_1_is_holding_heal())\
+) and true or false",
+				kind = "code",
+				value = false,
+			},
+			id = "show_health_detail",
 			type = "bool",
 		},
 	},
