@@ -39,7 +39,7 @@
             - Faded Black
                 - Hogtied (Skull icon)
     - Shows 2nd ability icon and count [ODO]
-    - Shows gilded health as an overlay [ODO]
+    - Shows gilded health as an overlaid bar on top of the health bar detail [ODO]
     - Shows Unkillable indicator
         - Orange skull over the middle of the health bar
         - Player name also appears
