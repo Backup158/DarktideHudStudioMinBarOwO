@@ -13,7 +13,8 @@ return {
 	label = "OwO Hub Player Info",
 	library_label = "OwO Hub Player Info",
 	localizations = {},
-	mod_version = 3,
+	member_id = "owo_hub_player_info",
+	mod_version = 6,
 	name = "owo_hub_player_info",
 	nodes = {
 		{
@@ -146,6 +147,297 @@ return {
 		{
 			callbacks = {
 				value = {
+					color = {
+						kind = "fixed",
+					},
+					material = {
+						field = "equipment.icon",
+						kind = "source",
+						options = {
+							weapon = "ranged",
+						},
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+				},
+			},
+			id = "secondary_weapon_ranged",
+			label = "Secondary Weapon (Ranged)",
+			offset = {
+				479,
+				162,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					139,
+					188,
+				},
+				size = {
+					175,
+					75,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "sa:",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "equipment.icon",
+						kind = "source",
+						options = {
+							weapon = "melee",
+						},
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+				},
+			},
+			id = "primary_weapon_melee",
+			label = "Primary Weapon (Melee)",
+			offset = {
+				322,
+				161,
+			},
+			style = {
+				color = {
+					255,
+					134,
+					211,
+					122,
+				},
+				size = {
+					175,
+					75,
+				},
+			},
+			type = "rect",
+			values = {
+				clip_amount = 75,
+				uv = "flip_none",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.secondary.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+				},
+			},
+			id = "sister_ability_2",
+			label = "Sister ability 2",
+			offset = {
+				267,
+				175,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					47,
+					46,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.icon_frame",
+						kind = "source",
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "ability.secondary.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "sister_ability_2_border",
+			label = "Sister Ability 2 Border",
+			offset = {
+				254,
+				160,
+			},
+			style = {
+				color = {
+					120,
+					255,
+					255,
+					255,
+				},
+				size = {
+					74,
+					75,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "blitz.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+				},
+			},
+			id = "blitz_copy",
+			label = "Blitz",
+			offset = {
+				266,
+				170,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					69,
+					69,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+				},
+			},
+			id = "ability",
+			label = "Ability",
+			offset = {
+				209,
+				171,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					50,
+					50,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.icon_frame",
+						kind = "source",
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "ability.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "ability_border",
+			label = "Ability Border",
+			offset = {
+				198,
+				159,
+			},
+			style = {
+				color = {
+					120,
+					255,
+					255,
+					255,
+				},
+				size = {
+					74,
+					75,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
 					material = {
 						field = "profile.portrait",
 						kind = "source",
@@ -153,8 +445,8 @@ return {
 					},
 				},
 			},
-			id = "profile",
-			label = "Profile",
+			id = "portrait",
+			label = "Portrait",
 			offset = {
 				116,
 				128,
@@ -205,169 +497,6 @@ return {
 			type = "rect",
 			values = {},
 		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "ability.icon",
-						kind = "source",
-						source = "player_1",
-					},
-				},
-			},
-			id = "ability",
-			label = "Ability",
-			offset = {
-				209,
-				171,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					255,
-					255,
-				},
-				size = {
-					50,
-					50,
-				},
-			},
-			type = "rect",
-			values = {},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "ability.icon_frame",
-						kind = "source",
-						source = "player_1",
-					},
-				},
-			},
-			id = "ability_border",
-			label = "Ability Border",
-			offset = {
-				198,
-				159,
-			},
-			style = {
-				color = {
-					120,
-					255,
-					255,
-					255,
-				},
-				size = {
-					74,
-					75,
-				},
-			},
-			type = "rect",
-			values = {},
-		},
-		{
-			callbacks = {
-				value = {
-					color = {
-						kind = "fixed",
-					},
-					material = {
-						field = "equipment.ranged_icon",
-						kind = "source",
-						source = "player_1",
-					},
-				},
-			},
-			id = "secondary_weapon_ranged",
-			label = "Secondary Weapon (Ranged)",
-			offset = {
-				479,
-				162,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					139,
-					188,
-				},
-				size = {
-					175,
-					75,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "sa:",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "equipment.melee_icon",
-						kind = "source",
-						source = "player_1",
-					},
-				},
-			},
-			id = "primary_weapon_melee",
-			label = "Primary Weapon (Melee)",
-			offset = {
-				322,
-				161,
-			},
-			style = {
-				color = {
-					255,
-					134,
-					211,
-					122,
-				},
-				size = {
-					175,
-					75,
-				},
-			},
-			type = "rect",
-			values = {
-				clip_amount = 75,
-				uv = "flip_none",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "blitz.icon",
-						kind = "source",
-						source = "player_1",
-					},
-				},
-			},
-			id = "blitz",
-			label = "Blitz",
-			offset = {
-				258,
-				162,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					255,
-					255,
-				},
-				size = {
-					69,
-					69,
-				},
-			},
-			type = "rect",
-			values = {},
-		},
 	},
 	offset = {
 		-394,
@@ -384,5 +513,98 @@ return {
 		"player",
 		"team",
 	},
-	version = 6,
+	variables = {
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "ability.secondary.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_2nd_ability",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.is_active",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_blitz",
+			type = "bool",
+		},
+		{
+			binding = {
+				kind = "fixed",
+				value = "true",
+			},
+			exposed = true,
+			id = "shift_left_if_empty_space",
+			options = {
+				"true",
+				"false",
+			},
+			type = "enum",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "ability.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_ability",
+			type = "bool",
+		},
+	},
+	version = 10,
 }

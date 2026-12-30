@@ -6,6 +6,7 @@ return {
 		1080,
 	},
 	gamemodes = {
+		expedition = true,
 		meatgrinder = true,
 		mission = true,
 	},
@@ -14,9 +15,288 @@ return {
 	label = "OwO Player only Panel",
 	library_label = "OwO Player only Panel",
 	localizations = {},
-	mod_version = 5,
+	member_id = "owo_player_only_panel",
+	mod_version = 9,
 	name = "owo_player_only_panel",
 	nodes = {
+		{
+			callbacks = {
+				value = {
+					text = {
+						field = "status.peril_percent",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "identity.archetype",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = "Psyker",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "status.peril_percent",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">=",
+									rhs = {
+										kind = "fixed",
+										value = 95,
+									},
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "peril_text_appear_at_stricter_condition_copy",
+			label = "Peril Text (Appear at stricter condition)",
+			offset = {
+				-78,
+				248,
+			},
+			style = {
+				align = "top_right",
+				color = {
+					255,
+					221,
+					120,
+					255,
+				},
+				decimals = 1,
+				font_size = 20,
+				shadow = true,
+				transition = {
+					fade_out = 0.40000000000000002,
+				},
+				visible = false,
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				text = "Text",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					color = {
+						kind = "thresholds",
+						thresholds = {
+							list = {
+								{
+									color = {
+										17,
+										221,
+										120,
+										255,
+									},
+									pct = 0,
+								},
+								{
+									color = {
+										59,
+										221,
+										120,
+										255,
+									},
+									pct = 60,
+								},
+								{
+									color = {
+										120,
+										221,
+										120,
+										255,
+									},
+									pct = 80,
+								},
+								{
+									color = {
+										156,
+										221,
+										120,
+										255,
+									},
+									pct = 90,
+								},
+								{
+									color = {
+										255,
+										221,
+										120,
+										255,
+									},
+									pct = 97,
+								},
+								{
+									color = {
+										255,
+										195,
+										15,
+										255,
+									},
+									pct = 100,
+								},
+							},
+							mirror = {
+								current = "current",
+								max = "max",
+							},
+							payload = "color",
+							scale = "percent",
+						},
+					},
+					current = {
+						field = "status.peril_percent",
+						kind = "source",
+						source = "player_1",
+					},
+					max = {
+						kind = "fixed",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "status.peril_percent",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">=",
+									rhs = {
+										kind = "fixed",
+										value = 66,
+									},
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "peril_fade_in_threshold_copy",
+			label = "Peril (Fade in threshold)",
+			offset = {
+				-78,
+				248,
+			},
+			style = {
+				color = {
+					255,
+					120,
+					220,
+					255,
+				},
+				fill_material = "content/ui/materials/bars/heavy/fill_electric",
+				size = {
+					200,
+					15,
+				},
+				transition = {
+					fade_out = 0.20000000000000001,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 60,
+				max = 100,
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					current = {
+						field = "status.stamina_percent",
+						kind = "source",
+						source = "player_1",
+					},
+					segments = {
+						field = "status.stamina_max",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "status.stamina_percent",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 30,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "stamina_30",
+			label = "Stamina (<30%)",
+			offset = {
+				-78,
+				228,
+			},
+			style = {
+				bg_color = {
+					124,
+					0,
+					0,
+					0,
+				},
+				color = {
+					202,
+					158,
+					158,
+					158,
+				},
+				size = {
+					200,
+					15,
+				},
+				transition = {
+					fade_in = 0.20000000000000001,
+					fade_out = 0.20000000000000001,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 60,
+				max = 100,
+				opacity = 1,
+			},
+		},
 		{
 			callbacks = {
 				value = {
@@ -93,6 +373,99 @@ return {
 				size = {
 					200,
 					15,
+				},
+				transition = {
+					fade_out = 0.40000000000000002,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 60,
+				max = 100,
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					current = {
+						field = "status.health_gold",
+						kind = "source",
+						source = "player_1",
+					},
+					max = {
+						field = "status.health_max",
+						kind = "source",
+						source = "player_1",
+					},
+					segments = {
+						field = "status.wounds_max",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "status.health",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "changed",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.health_percent",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 30,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "gilded_health",
+			label = "Gilded Health",
+			offset = {
+				-78,
+				208,
+			},
+			style = {
+				bg_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					195,
+					195,
+					0,
+				},
+				orientation = "right_left",
+				shape = "straight",
+				size = {
+					200,
+					7,
 				},
 				transition = {
 					fade_out = 0.40000000000000002,
@@ -190,6 +563,53 @@ return {
 			values = {
 				current = 60,
 				max = 100,
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						kind = "fixed",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "unkillable",
+			label = "Unkillable",
+			offset = {
+				0,
+				197,
+			},
+			style = {
+				color = {
+					255,
+					251,
+					147,
+					0,
+				},
+				size = {
+					35,
+					35,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/icons/difficulty/flat/difficulty_skull_malice",
 			},
 		},
 		{
@@ -403,6 +823,15 @@ return {
 								{
 									join = "or",
 									lhs = {
+										field = "effects.toughness_regen_blocked",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
 										field = "t.held",
 										kind = "source",
 										source = "keys",
@@ -428,6 +857,79 @@ return {
 					220,
 					255,
 				},
+				size = {
+					200,
+					15,
+				},
+				transition = {
+					fade_out = 0.40000000000000002,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 60,
+				max = 100,
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					bg_color = {
+						kind = "fixed",
+					},
+					color = {
+						kind = "fixed",
+					},
+					current = {
+						field = "status.toughness",
+						kind = "source",
+						source = "player_1",
+					},
+					max = {
+						field = "status.toughness_regular_max",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "effects.toughness_regen_blocked",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "toughness_regen_paused",
+			label = "Toughness Regen Paused",
+			offset = {
+				-78,
+				188,
+			},
+			style = {
+				bg_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					251,
+					147,
+					0,
+				},
+				fill_flip = "flip_x",
+				fill_material = "content/ui/materials/effects/forward_arrows",
+				rotation = 0,
 				size = {
 					200,
 					15,
@@ -530,85 +1032,6 @@ return {
 			callbacks = {
 				value = {
 					current = {
-						field = "status.stamina_percent",
-						kind = "source",
-						source = "player_1",
-					},
-					segments = {
-						field = "status.stamina_max",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "status.stamina_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 30,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "stamina_30",
-			label = "Stamina (<30%)",
-			offset = {
-				-78,
-				228,
-			},
-			style = {
-				bg_color = {
-					124,
-					0,
-					0,
-					0,
-				},
-				color = {
-					202,
-					158,
-					158,
-					158,
-				},
-				size = {
-					200,
-					15,
-				},
-				transition = {
-					fade_in = 0.20000000000000001,
-					fade_out = 0.20000000000000001,
-				},
-			},
-			type = "progress_bar",
-			values = {
-				current = 60,
-				max = 100,
-				opacity = 1,
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					current = {
 						field = "ability.progress_percent_to_next_charge",
 						kind = "source",
 						source = "player_1",
@@ -642,6 +1065,20 @@ return {
 									},
 								},
 								{
+									join = "and",
+									lhs = {
+										field = "identity.id",
+										kind = "source",
+										source = "player_1",
+									},
+									negate = true,
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = "dauntless",
+									},
+								},
+								{
 									join = "or",
 									lhs = {
 										field = "t.held",
@@ -652,6 +1089,20 @@ return {
 									rhs = {
 										kind = "fixed",
 										value = "t",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "identity.id",
+										kind = "source",
+										source = "player_1",
+									},
+									negate = true,
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = "dauntless",
 									},
 								},
 							},
@@ -693,69 +1144,155 @@ return {
 		{
 			callbacks = {
 				value = {
-					material = {
-						field = "pocketables.icon_small",
+					current = {
+						field = "ability.resource_pool.resource_percent",
+						kind = "source",
+						source = "player_1",
+					},
+					max = {
+						kind = "fixed",
+					},
+					visible = {
+						body = "setup({\
+    player_show_faith_threshold_flash = get_mod(\"hud_studio_owo\"):get(\"player_show_faith_threshold_flash\") or 50,\
+})\
+\
+-- Generated from the Condition Builder.\
+local is_ready_1 = sources.player_1.ability.is_ready\
+local progress_percent_to_next_charge_2 = sources.player_1.ability.progress_percent_to_next_charge\
+local held_3 = sources.keys.t.held\
+local resource_4 = sources.player_1.ability.resource_pool and sources.player_1.ability.resource_pool.resource\
+local decreased_4 = anim.decreased(state, \"faith_bar_sister_only_visible_4\", resource_4)\
+local resource_5 = sources.player_1.ability.resource_pool and sources.player_1.ability.resource_pool.resource\
+visible = (\
+    (not (is_ready_1 and is_ready_1 ~= 0))\
+    and (tonumber(progress_percent_to_next_charge_2) ~= nil and tonumber(progress_percent_to_next_charge_2) > 80)\
+    or (held_3 and held_3 ~= 0)\
+    or decreased_4\
+    and (tonumber(resource_5) ~= nil and tonumber(resource_5) < state.player_show_faith_threshold_flash)\
+) and true or false",
+						kind = "code",
+					},
+				},
+			},
+			classes = {
+				dauntless = true,
+			},
+			id = "faith_bar_sister_only",
+			label = "Faith Bar (Sister Only)",
+			offset = {
+				-98,
+				188,
+			},
+			style = {
+				color = {
+					255,
+					134,
+					211,
+					122,
+				},
+				fill_material = "content/ui/materials/bars/simple/fill",
+				orientation = "bottom_top",
+				rotation = 0,
+				size = {
+					15,
+					55,
+				},
+				transition = {
+					fade_out = 0.40000000000000002,
+					linger = 0.20000000000000001,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 60,
+				max = 100,
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					text = {
+						field = "ability.resource_pool.resource",
 						kind = "source",
 						source = "player_1",
 					},
 					visible = {
-						body = "-- Always show if hotkey was held\
-local hotkey_held = sources.keys and sources.keys.t and sources.keys.t.held\
-if hotkey_held then return true end\
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+									rhs = {
+										kind = "fixed",
+										value = "t",
+									},
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			classes = {
+				dauntless = true,
+			},
+			id = "faith_value_detail_sister_only",
+			label = "Faith Value Detail (Sister Only)",
+			offset = {
+				-121,
+				194,
+			},
+			style = {
+				color = {
+					255,
+					225,
+					220,
+					190,
+				},
+				font_size = 16,
+				rotation = -90,
+				segment_order = {
+					1,
+				},
+				shadow = true,
+				size = {
+					58,
+					15,
+				},
+				uv = "flip_none",
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				text = "Text",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "pocketables.icon",
+						kind = "source",
+						options = {
+							variant = "simple",
+						},
+						source = "player_1",
+					},
+					visible = {
+						body = "setup({\
+    team_threshold_health_missing = get_mod(\"hud_studio_owo\"):get(\"team_threshold_health_missing\"),\
+    team_threshold_ammo_real_low = get_mod(\"hud_studio_owo\"):get(\"team_threshold_ammo_real_low\"),\
+    team_number_of_players_ammo_half =  get_mod(\"hud_studio_owo\"):get(\"team_number_of_players_ammo_half\"),\
+    team_number_of_players_ammo_real_low =  get_mod(\"hud_studio_owo\"):get(\"team_number_of_players_ammo_real_low\"),\
+})\
 \
--- Has Deployable\
-local player_alive = sources.player_1 and sources.player_1.state and sources.player_1.state.alive\
-local deployable_held = player_alive and sources.player_1.pocketables and sources.player_1.pocketables.deployable_is_held\
-\
--- Visibility based on deployable ID\
-local deployable_id = tostring(sources.player_1 and sources.player_1.pocketables and sources.player_1.pocketables.id)\
---     Medical crate\
---     Show if teammates are missing the amount it can heal (not accounting for Field Improv corrution)\
-if (deployable_id == \"med_crate_pocketable\") then\
-    --     500 hitpoints\
-    local medical_crate_heal_amount = 500\
-    local allied_missing_health = 0\
-    -- Check each team member to find total missing hp\
-    for ally_iterator = 1, 4 do\
-        local player = sources[\"player_\"..tostring(ally_iterator)]\
-        -- If alive and not bot, add missing health to tracker\
-        if player and player.state and (player.state.alive) and (player.state.bot  == 0) then\
-           local player_missing_health = 0\
-            if player.status then\
-                player_missing_health = player.status.health_max - player.status.health\
-            end\
-            allied_missing_health = allied_missing_health + player_missing_health\
-        end\
-    end\
-    -- show if missing\
-    if allied_missing_health >= medical_crate_heal_amount then return true end\
---      Ammo Crate\
---      Show if at least 2 teammates <20% or at least 3 <50%\
-elseif (deployable_id == \"ammo_cache_pocketable\") then\
-    --     400% by default. Not accounting for Havoc\
-    local ammo_crate_restore_percentage = 400\
-    local players_real_low = 0\
-    local players_half_ammo = 0\
-    -- Check each team member to find total missing ammo\
-    for ally_iterator = 1, 4 do\
-        local player = sources[\"player_\"..tostring(ally_iterator)]\
-        -- If alive, not bot, and uses ammo, add missing ammo to tracker\
-        if player and (player.state and player.state.alive and (player.state.bot == 0)) and (player.equipment and player.ranged_uses_ammo and player.ranged_uses_ammo ~= 0) then\
-           if (player.ammo_reserve_percent < 50) then\
-              players_half_ammo = players_half_ammo + 1\
-              if (player.ammo_reserve_percent < 20) then\
-                  players_real_low = players_real_low + 1\
-              end\
-           end\
-        end\
-    end\
-    -- Show if missing enough ammo\
-    if (players_half_ammo >= 3) or (players_real_low >= 2) then\
-        return true\
-    end\
-end\
-\
-visible = false",
+visible = workspace.check_deployable_visibility(sources.player_1)",
 						kind = "code",
 					},
 				},
@@ -785,67 +1322,24 @@ visible = false",
 			callbacks = {
 				value = {
 					color = {
-						body = "-- Exit if no stimm held\
-if not (sources and sources.player_1 and sources.player_1.stimms and sources.player_1.stimms.held ) then\
-    return { 0, 255, 255, 255 }\
-end\
+						body = "setup({\
+    empty_color = { 0, 255, 255, 255 },\
+    RecolorStimms = get_mod(\"RecolorStimms\")\
+})\
 \
-local vanilla_stimm_color = sources.player_1.stimms.held_color or { 255, 255, 255, 255 }\
-color = vanilla_stimm_color\
-\
--- Uses color from RecolorStimms. Defaults to vanilla\
-local RecolorStimms = get_mod(\"RecolorStimms\")\
-if RecolorStimms then\
-    local held_stimm_id = sources.player_1.stimms.id\
-    -- Break if no stimm id found somehow\
-    if not (\
-        (held_stimm_id) \
-        and (type(held_stimm_id) == \"string\")\
-        ) then \
-        return color \
-    end\
-    \
-    -- RecolorStimms registers widgets for each stimm using the internal name and a suffix\
-    local custom_stimm_color = RecolorStimms:get(held_stimm_id..\"_color\")\
-    color = custom_stimm_color or vanilla_stimm_color\
-end\
-",
+color = workspace.get_stim_color(sources.player_1)",
 						kind = "code",
 					},
 					material = {
-						field = "stimms.icon_small",
+						field = "stimms.icon",
 						kind = "source",
+						options = {
+							variant = "simple",
+						},
 						source = "player_1",
 					},
 					visible = {
-						body = "-- Hotkey Override On Demand\
-local held_hotkey = sources.keys and sources.keys.t and sources.keys.t.held\
-if (held_hotkey and held_hotkey ~= 0) then return true end\
-\
--- Checks if Player has Stimm\
-local player_alive = sources.player_1 and sources.player_1.state and sources.player_1.state.alive\
-local player_has_stimm = player_alive and sources.player_1 and sources.player_1.stimms and sources.player_1.stimms.held\
-\
--- This player has heal stimm and any teammate is on their last wound\
-local player_has_heal_stimm = player_has_stimm and (sources.player_1.stimms.id == \"syringe_corruption_pocketable\")\
-if (player_has_heal_stimm) then\
-    local ally_is_last_wound = false\
-    local ally_iterator = 1\
-    while (not ally_is_last_wound) and (ally_iterator <= 4) do\
-        local current_ally = sources[\"player_\"..tostring(ally_iterator)]\
-        if (current_ally and current_ally.state and current_ally.state.alive) and\
-                (current_ally and current_ally.state and current_ally.state.bot) and\
-                (current_ally and current_ally.status and current_ally.status.wounds) then\
-            -- If ally is on 1 wound\
-            if (tonumber(current_ally.status.wounds) == 1) then\
-              return true\
-            end\
-        end\
-        ally_iterator = ally_iterator + 1\
-    end\
-end\
-\
-visible = false",
+						body = "visible = workspace.check_stim_visibility(sources.player_1)",
 						kind = "code",
 					},
 				},
@@ -872,218 +1366,6 @@ visible = false",
 			update_rate = "data",
 			values = {},
 		},
-		{
-			callbacks = {
-				value = {
-					color = {
-						kind = "thresholds",
-						thresholds = {
-							list = {
-								{
-									color = {
-										17,
-										221,
-										120,
-										255,
-									},
-									pct = 0,
-								},
-								{
-									color = {
-										59,
-										221,
-										120,
-										255,
-									},
-									pct = 60,
-								},
-								{
-									color = {
-										120,
-										221,
-										120,
-										255,
-									},
-									pct = 80,
-								},
-								{
-									color = {
-										156,
-										221,
-										120,
-										255,
-									},
-									pct = 90,
-								},
-								{
-									color = {
-										255,
-										221,
-										120,
-										255,
-									},
-									pct = 97,
-								},
-								{
-									color = {
-										255,
-										195,
-										15,
-										255,
-									},
-									pct = 100,
-								},
-							},
-							mirror = {
-								current = "current",
-								max = "max",
-							},
-							payload = "color",
-							scale = "percent",
-						},
-					},
-					current = {
-						field = "status.peril_percent",
-						kind = "source",
-						source = "player_1",
-					},
-					max = {
-						kind = "fixed",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "identity.archetype",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = "Psyker",
-									},
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "status.peril_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">=",
-									rhs = {
-										kind = "fixed",
-										value = 66,
-									},
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "peril_fade_in_threshold_copy",
-			label = "Peril (Fade in threshold)",
-			offset = {
-				-68,
-				254,
-			},
-			style = {
-				color = {
-					255,
-					120,
-					220,
-					255,
-				},
-				fill_material = "content/ui/materials/bars/heavy/fill_electric",
-				size = {
-					200,
-					15,
-				},
-				transition = {
-					fade_out = 0.20000000000000001,
-				},
-			},
-			type = "progress_bar",
-			values = {
-				current = 60,
-				max = 100,
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					text = {
-						field = "status.peril_percent",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "identity.archetype",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = "Psyker",
-									},
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "status.peril_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">=",
-									rhs = {
-										kind = "fixed",
-										value = 95,
-									},
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "peril_text_appear_at_stricter_condition_copy",
-			label = "Peril Text (Appear at stricter condition)",
-			offset = {
-				-77,
-				253,
-			},
-			style = {
-				align = "top_right",
-				color = {
-					255,
-					221,
-					120,
-					255,
-				},
-				decimals = 1,
-				font_size = 20,
-				shadow = true,
-				transition = {
-					fade_out = 0.40000000000000002,
-				},
-				visible = false,
-			},
-			type = "text",
-			values = {
-				mode = "fixed",
-				text = "Text",
-			},
-		},
 	},
 	offset = {
 		-22,
@@ -1108,7 +1390,18 @@ visible = false",
 	transition = {
 		fade_out = 0.20000000000000001,
 	},
-	version = 4,
+	variables = {
+		{
+			binding = {
+				body = "value = workspace.check_if_a_teammate_is_on_their_last_wound()",
+				kind = "code",
+				value = false,
+			},
+			id = "teammate_on_last_wound",
+			type = "bool",
+		},
+	},
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {

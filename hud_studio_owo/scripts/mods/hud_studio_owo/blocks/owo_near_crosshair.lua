@@ -1,37 +1,17 @@
 return {
-	deleted_nodes = {
-		{
-			id = "progress_bar_1",
-			offset = {
-				0,
-				0,
-			},
-			style = {
-				color = {
-					255,
-					120,
-					220,
-					255,
-				},
-			},
-			type = "progress_bar",
-			values = {
-				current = 60,
-				max = 100,
-			},
-		},
-	},
 	design_aspect = 1.7777777777777777,
 	design_hud_scale = 0.59999999999999998,
 	design_resolution = {
 		1920,
 		1080,
 	},
-	export_mod = "hud_studio_owo",
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "OwO Near Crosshair",
+	library_label = "OwO Near Crosshair",
 	localizations = {},
+	member_id = "owo_near_crosshair_2",
+	mod_version = 3,
 	name = "owo_near_crosshair",
 	nodes = {
 		{
@@ -165,9 +145,7 @@ return {
 						source = "player_1",
 					},
 					text2 = {
-						field = "ability.name",
 						kind = "fixed",
-						source = "player_1",
 					},
 					text3 = {
 						field = "status.dodges_max",
@@ -241,19 +219,6 @@ return {
 					visible = {
 						conditions = {
 							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "identity.archetype",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = "Psyker",
-									},
-								},
 								{
 									join = "and",
 									lhs = {
@@ -479,6 +444,7 @@ return {
 		kind = "fixed",
 		value = 0.5,
 	},
+	save_name = "owo_near_crosshair",
 	scale_anchor = "origin",
 	summary = "Small numerical displays at low opacity: dodges, peril, and heat (dodge refresh hidden by default).",
 	tags = {
@@ -489,7 +455,7 @@ return {
 	transition = {
 		fade_out = 0.20000000000000001,
 	},
-	version = 2,
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {

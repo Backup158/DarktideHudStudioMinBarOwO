@@ -1,3 +1,86 @@
+# 1.5.0 - 2026-12-xxx
+## New
+- Blitz Box (Below Max)
+    - When playing as Sister Novitiate, it will show the amount of ability uses available
+        - This is shown as primary, then secondary
+        - I've labelled the secondary ability with a lightning bolt, since I view it as the blitz
+        - Appears when
+            - Hotkey is held
+            - Flashes upon ability usage
+        - Secondary count is shifted up when only the secondary ability is equipped; edit the variable to disable this
+- Player Only Panel
+    - When playing as Sister Novitiate, the ability charge bar can show the raw faith value [ODO]
+        - The bar still only appears when an ability is about to be ready
+        - It will also briefly unhide itself when you use faith and are now below 50 (configurable in Mod Options)
+    - Unkillable indicator
+        - Orange skull over the middle of the health bar
+        - When unkillable, the icon shows up as a standalone
+    - Toughness Regen Blocked indicator
+        - Orange arrows overlayed the toughness bar
+        - When affected, the overlay and the actual toughness bar appear
+- Player Hub Panel
+    - Now shifts things to close the empty space if an ability slot is unused
+    - This can be disabled in a variable, to set like it was before (with the gaps)
+- Ally Icon Highlight
+    - Needs help indicator has been expanded
+        - No longer force hidden by default. It's now controlled by a conditional variable. By default, variable is off; edit it to show this (since it's similar to using Better Downed Icons)
+        - Now uses varying icons and colors instead of only the exclamation point.
+            - Red: 
+                - Generic danger (!)
+                - Warp Grabbed (Auric skull icon, with the horns and stuff)
+                - Pounced (Hunting Grounds icon)
+                - Netted (Smiter icon, the melee boom thing)
+            - Faded Purple, corrupting but takes some effort to dislodge: 
+                - Consumed (Nurgle icon)
+            - Faded White, good to know but doesn't require immediate attention:
+                - Grabbed (Fist icon)
+                - Mutant charged (Fist icon)
+                - Being revived (Hand icon)
+            - Faded Black
+                - Hogtied (Skull icon)
+    - Shows 2nd ability icon and count [ODO]
+    - Shows gilded health as an overlay [ODO]
+    - Shows Unkillable indicator
+        - Orange skull over the middle of the health bar
+        - Player name also appears
+    - Shows toughness regen blocked indicator
+        - Orange claw scratches over the toughness icon
+        - Shows toughness icon while active
+    - Can choose to allow shifting icons if something is empty (ammo, blitz, etc.) to avoid having blank space
+        - Ex. A Psyker with a staff will not have ammo appear, so that area is left blank when force shown
+        - Does not shift by default; change in the variables
+        - In this case, I think it's better to keep things aligned so it's immediately clear what's available
+## Changed
+- Player Only Panel
+    - Peril is no longer Psyker only
+- Near Crosshair
+    - Peril is no longer Psyker only
+- Ally Icon Highlight
+    - Ammo color is now dark red on empty
+    - Health icon now only appears if alive
+    - Health icon color for 15-25% health is now a darker orange, to distinguish it from 25-50%
+    - Combined toughness icon and toughness break for simplicity, which means the toughness icon will linger
+    - Toughness icon now also appears when toughness regen is blocked
+- Ammo
+    - Melee Special icon appears when recharging from 90-100%, then disappears when full
+## Fixed
+- Heal Stimm indicator
+    - I don't think that actually worked before
+    - But refactoring it ended up making it work (and it should be more efficient now)
+
+TODO 
+gilded health cond for self health inc
+health icon alive vs dead. dead (rescue) don't need it
+
+## Changed
+- Certain values can now be controlled in the Mod Options menu
+    - Ally Icons: Health icon appearing when player is low. Before it was hard-coded to 100.
+    - Deployable Medipack: Before it would only appear if your team was missing 500 health. Now you can adjust that value (and by default, it's 400 since it wasn't showing as often as I wanted to during matches)
+    - Deployable Ammo Crate: Before it would only appear if >= 3 players were half ammo, or if >= 2 players were <= 20% ammo. Now all of those numbers are adjustable.
+- Ally Icons - Player State warning 
+    - Enabled by default now. BDI showed up more often than I liked
+    - This uses the enemy's portrait icon, or a generic ! otherwise. Readability is a bit iffy, so this is up for change.
+
 # 1.4.0 - 2026-11-01
 ## New
 - Ally Icons Highlight

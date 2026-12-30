@@ -10,89 +10,40 @@ return {
 	label = "OwO Ally Icons Highlight",
 	library_label = "OwO Ally Icons Highlight",
 	localizations = {},
-	mod_version = 7,
+	member_id = "owo_ally_icons_highlight",
+	mod_version = 15,
 	name = "owo_ally_icons_highlight",
 	nodes = {
 		{
 			callbacks = {
 				value = {
 					material = {
-						field = "pocketables.icon_small",
+						field = "pocketables.icon",
 						kind = "source",
+						options = {
+							variant = "simple",
+						},
 						source = "player_1",
 					},
+					shift = {
+						body = "shift = workspace.shift_left_for_both_abilities_and_ammo(vars.has_ability, vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
+					},
 					visible = {
-						body = "-- Always show if hotkey was held\
-local hotkey_held = sources.keys and sources.keys.t and sources.keys.t.held\
-if hotkey_held then return true end\
+						body = "setup({\
+    team_threshold_health_missing = get_mod(\"hud_studio_owo\"):get(\"team_threshold_health_missing\"),\
+    team_threshold_ammo_real_low = get_mod(\"hud_studio_owo\"):get(\"team_threshold_ammo_real_low\"),\
+    team_number_of_players_ammo_half =  get_mod(\"hud_studio_owo\"):get(\"team_number_of_players_ammo_half\"),\
+    team_number_of_players_ammo_real_low =  get_mod(\"hud_studio_owo\"):get(\"team_number_of_players_ammo_real_low\"),\
+})\
 \
--- Has Deployable\
-local player_alive = sources.player_1 and sources.player_1.state and sources.player_1.state.alive\
-local deployable_held = player_alive and sources.player_1.pocketables and sources.player_1.pocketables.deployable_is_held\
---     Just picked up\
-local deployable_picked_up = anim.changed(state, \"pocketable_icon_linger_on_pickup_visible_2\", deployable_held)\
-if deployable_picked_up then return true end\
---     Status changed\
--- Player status charges (gets disabled or dies)\
-local player_disabled = sources.player_1 and sources.player_1.state and sources.player_1.state.disabled\
-if player_disabled and (player_disabled ~= 0) then return true end\
-local player_alive_changed = anim.changed(state, \"pocketable_icon_linger_on_pickup_visible_3\", player_alive)\
-if player_alive_changed then return true end\
-\
--- Visibility based on deployable ID\
-local deployable_id = tostring(sources.player_1 and sources.player_1.pocketables and sources.player_1.pocketables.id)\
---     Medical crate\
---     Show if teammates are missing the amount it can heal (not accounting for Field Improv corrution)\
-if (deployable_id == \"med_crate_pocketable\") then\
-    --     500 hitpoints is the max heal\
-    local medical_crate_heal_amount = 500\
-    local allied_missing_health = 0\
-    -- Check each team member to find total missing hp\
-    for i = 1, 4 do\
-        local player = sources[\"player_\"..tostring(ally_iterator)]\
-        -- If alive and not bot, add missing health to tracker\
-        if player and player.state and (player.state.alive) and (not player.state.bot) then\
-           local player_missing_health = 0\
-            if player.status then\
-                player_missing_health = player.status.health_max - player.status.health\
-            end\
-            allied_missing_health = allied_missing_health + player_missing_health\
-        end\
-    end\
-    -- show if missing\
-    if allied_missing_health >= medical_crate_heal_amount then return true end\
---      Ammo Crate\
---      Show if at least 2 teammates <20% or at least 3 <50%\
-elseif (deployable_id == \"ammo_cache_pocketable\") then\
-    --     400% by default. Not accounting for Havoc\
-    local ammo_crate_restore_percentage = 400\
-    local players_real_low = 0\
-    local players_half_ammo = 0\
-    -- Check each team member to find total missing ammo\
-    for i = 1, 4 do\
-        local player = sources[\"player_\"..tostring(ally_iterator)]\
-        -- If alive, not bot, and uses ammo, add missing ammo to tracker\
-        if player and (player.state and player.state.alive and (player.state.bot == 0)) and (player.equipment and player.ranged_uses_ammo and player.ranged_uses_ammo ~= 0) then\
-           if (player.ammo_reserve_percent < 50) then\
-              players_half_ammo = players_half_ammo + 1\
-              if (player.ammo_reserve_percent < 20) then\
-                  players_real_low = players_real_low + 1\
-              end\
-           end\
-        end\
-    end\
-    -- Show if missing enough ammo\
-    if (players_half_ammo >= 3) or (players_real_low >= 2) then\
-        return true\
-    end\
-end\
-\
-visible = false",
+visible = workspace.check_deployable_visibility(sources.player_1)",
 						kind = "code",
 					},
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -132,76 +83,30 @@ visible = false",
     empty_color = { 0, 255, 255, 255 },\
     RecolorStimms = get_mod(\"RecolorStimms\")\
 })\
--- Exit if no stimm held\
-if not (sources and sources.player_1 and sources.player_1.stimms and sources.player_1.stimms.held ) then\
-    return nil\
-end\
 \
-local vanilla_stimm_color = sources.player_1.stimms.held_color or { 255, 255, 255, 255 }\
-color = vanilla_stimm_color\
-\
--- Uses color from RecolorStimms. Defaults to vanilla\
-if state.RecolorStimms then\
-    local held_stimm_id = sources.player_1.stimms.id\
-    -- Break if no stimm id found somehow\
-    if not (\
-        (held_stimm_id) \
-        and (type(held_stimm_id) == \"string\")\
-        ) then \
-        return color \
-    end\
-    \
-    -- RecolorStimms registers widgets for each stimm using the internal name and a suffix\
-    local custom_stimm_color = state.RecolorStimms:get(held_stimm_id..\"_color\")\
-    color = custom_stimm_color or vanilla_stimm_color\
-end\
-",
+color = workspace.get_stim_color(sources.player_1)",
 						kind = "code",
 					},
 					material = {
-						field = "stimms.icon_small",
+						field = "stimms.icon",
 						kind = "source",
+						options = {
+							variant = "simple",
+						},
 						source = "player_1",
 					},
+					shift = {
+						body = "shift = workspace.shift_left_for_both_abilities_and_ammo(vars.has_ability, vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
+					},
 					visible = {
-						body = "-- Hotkey Override On Demand\
-local held_hotkey = sources.keys and sources.keys.t and sources.keys.t.held\
-if (held_hotkey and held_hotkey ~= 0) then return true end\
-\
--- Checks if Player has Stimm\
-local player_alive = sources.player_1 and sources.player_1.state and sources.player_1.state.alive\
-local player_has_stimm = player_alive and sources.player_1 and sources.player_1.stimms and sources.player_1.stimms.held\
-\
--- Player status charges (gets disabled or dies)\
-local player_disabled = sources.player_1 and sources.player_1.state and sources.player_1.state.disabled\
-if player_disabled then return true end\
-local player_alive_changed = anim.changed(state, \"stimm_icon_appear_if_ally_on_last_wound_visible_4\", player_alive)\
-if player_alive_changed then return true end\
-\
--- This player has heal stimm and any teammate is on their last wound\
-local player_has_heal_stimm = player_has_stimm and (sources.player_1.stimms.id == \"syringe_corruption_pocketable\")\
-if (player_has_heal_stimm) then\
-    local ally_is_last_wound = false\
-    local ally_iterator = 1\
-    while (not ally_is_last_wound) and (ally_iterator <= 4) do\
-        local current_ally = sources[\"player_\"..tostring(ally_iterator)]\
-        if (current_ally and current_ally.state and ((not current_ally.state.bot) and current_ally.state.alive)) and\
-        (current_ally and current_ally.status and current_ally.status.wounds) then\
-            -- If ally is on 1 wound\
-            if (tonumber(current_ally.status.wounds) == 1) then\
-              return true\
-            end\
-        end\
-        ally_iterator = ally_iterator + 1\
-    end\
-end\
-\
-visible = false",
+						body = "visible = workspace.check_stim_visibility(sources.player_1)",
 						kind = "code",
 					},
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -316,6 +221,10 @@ visible = false",
 							scale = "percent",
 						},
 					},
+					shift = {
+						body = "shift = workspace.shift_for_2nd_ability_and_ammo(vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
+					},
 					visible = {
 						conditions = {
 							rows = {
@@ -357,6 +266,7 @@ visible = false",
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -390,6 +300,337 @@ visible = false",
 		{
 			callbacks = {
 				value = {
+					shift = {
+						body = "shift = workspace.shift_left_for_both_abilities_and_ammo(vars.has_ability, vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
+					},
+					text = {
+						body = "local player_class_id = sources.player_1 and sources.player_1.identity and sources.player_1.identity.id\
+-- Show faith if Sister\
+if player_class_id == \"dauntless\" then\
+    text = math.round_down_with_precision(sources.player_1.ability.resource_pool.resource)\
+else\
+    text = tostring(sources.player_1.ability.progress_percent_to_next_charge)..\"%\"\
+end",
+						kind = "code",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.max_charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.resource_pool.max_resource",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
+			id = "ability_chargefaith_detail",
+			label = "Ability Charge/Faith Detail",
+			offset = {
+				-1387,
+				318,
+			},
+			style = {
+				color = {
+					255,
+					32,
+					227,
+					255,
+				},
+				font_size = 16,
+				segment_order = {
+					1,
+					2,
+				},
+				shadow = true,
+				size = {
+					160,
+					22,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				text = "Text",
+				text2 = "%",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					segment_visible = {
+						kind = "fixed",
+					},
+					segment_visible3 = {
+						kind = "fixed",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_both_abilities_and_ammo(vars.has_ability, vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
+					},
+					text = {
+						field = "ability.secondary.charges",
+						kind = "source",
+						source = "player_1",
+					},
+					text3 = {
+						field = "ability.secondary.max_charges",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.secondary.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.secondary.max_charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
+			id = "2nd_ability_count_detail",
+			label = "2nd Ability Count Detail",
+			offset = {
+				-1390,
+				305,
+			},
+			style = {
+				align = "top_center",
+				backing_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					248,
+					255,
+					15,
+				},
+				font_size = 17,
+				prefix3 = "/",
+				segment_order = {
+					1,
+					3,
+				},
+				shadow = true,
+				size = {
+					33,
+					20,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				mode3 = "fixed",
+				text = "Text",
+				value_mode = "chain",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					segment_visible = {
+						kind = "fixed",
+					},
+					segment_visible3 = {
+						kind = "fixed",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_both_abilities_and_ammo(vars.has_ability, vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
+					},
+					text = {
+						field = "ability.charges",
+						kind = "source",
+						source = "player_1",
+					},
+					text3 = {
+						field = "ability.max_charges",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.max_charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
+			id = "ability_count_detail",
+			label = "Ability Count Detail",
+			offset = {
+				-1391,
+				292,
+			},
+			style = {
+				align = "top_center",
+				backing_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					32,
+					227,
+					255,
+				},
+				font_size = 17,
+				prefix3 = "/",
+				segment_order = {
+					1,
+					3,
+				},
+				shadow = true,
+				size = {
+					33,
+					20,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				mode3 = "fixed",
+				text = "Text",
+				value_mode = "chain",
+			},
+		},
+		{
+			callbacks = {
+				value = {
 					color = {
 						kind = "fixed",
 					},
@@ -413,16 +654,16 @@ visible = false",
 									pct = 0,
 								},
 								{
+									number = 0.5,
+									pct = 50,
+								},
+								{
 									number = 0.75,
 									pct = 80,
 								},
 								{
 									number = 1,
 									pct = 100,
-								},
-								{
-									number = 0.5,
-									pct = 50,
 								},
 							},
 							max = {
@@ -432,6 +673,10 @@ visible = false",
 							payload = "number",
 							scale = "percent",
 						},
+					},
+					shift = {
+						body = "shift = workspace.shift_for_2nd_ability_and_ammo(vars.has_2nd_ability, vars.has_blitz, vars.uses_ammo)",
+						kind = "code",
 					},
 					visible = {
 						conditions = {
@@ -479,14 +724,36 @@ visible = false",
 		{
 			callbacks = {
 				value = {
-					text = {
-						field = "ability.progress_percent_to_next_charge",
+					color = {
+						kind = "fixed",
+					},
+					material = {
+						field = "ability.secondary.icon",
 						kind = "source",
 						source = "player_1",
+					},
+					shift = {
+						body = "if vars.shift_left_if_empty_space and not vars.uses_ammo then\
+    shift = {-35, 0}\
+end",
+						kind = "code",
 					},
 					visible = {
 						conditions = {
 							rows = {
+								{
+									join = "or",
+									lhs = {
+										field = "ability.secondary.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+									rhs = {
+										kind = "fixed",
+										value = "psyker",
+									},
+								},
 								{
 									join = "and",
 									lhs = {
@@ -503,174 +770,34 @@ visible = false",
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
-			id = "ability_charge_detail",
-			label = "Ability Charge Detail",
+			id = "2nd_ability_detail",
+			label = "2nd Ability Detail",
 			offset = {
-				-1387,
-				318,
+				-1465,
+				293,
 			},
 			style = {
 				color = {
 					255,
-					32,
-					227,
+					255,
+					255,
 					255,
 				},
-				font_size = 16,
-				segment_order = {
-					1,
-					2,
-				},
-				shadow = true,
 				size = {
-					160,
-					22,
+					45,
+					45,
+				},
+				transition = {
+					fade_out = 0.20000000000000001,
 				},
 			},
-			type = "text",
+			type = "rect",
 			values = {
-				mode = "fixed",
-				text = "Text",
-				text2 = "%",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					segment_visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "ability.max_charges",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-							},
-						},
-						kind = "conditions",
-					},
-					segment_visible2 = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "ability.max_charges",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-							},
-						},
-						kind = "conditions",
-					},
-					segment_visible3 = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "ability.max_charges",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-							},
-						},
-						kind = "conditions",
-					},
-					text = {
-						field = "ability.charges",
-						kind = "source",
-						source = "player_1",
-					},
-					text3 = {
-						field = "ability.max_charges",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			gamemodes = {
-				meatgrinder = true,
-				mission = true,
-			},
-			id = "ability_count_detail",
-			label = "Ability Count Detail",
-			offset = {
-				-1391,
-				292,
-			},
-			style = {
-				align = "top_center",
-				backing_color = {
-					0,
-					0,
-					0,
-					0,
-				},
-				color = {
-					255,
-					32,
-					227,
-					255,
-				},
-				font_size = 17,
-				segment_order = {
-					1,
-					2,
-					3,
-				},
-				shadow = true,
-				size = {
-					33,
-					20,
-				},
-			},
-			type = "text",
-			values = {
-				mode = "fixed",
-				mode3 = "fixed",
-				text = "Text",
-				text2 = "/",
-				value_mode = "chain",
+				material = "sa:",
 			},
 		},
 		{
@@ -718,6 +845,7 @@ visible = false",
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -751,56 +879,6 @@ visible = false",
 				text2 = "/",
 				value_mode = "chain",
 			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						field = "blitz.icon",
-						kind = "source",
-						source = "player_1",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			gamemodes = {
-				mourningstar = true,
-			},
-			id = "blitz_icon_detail_hub",
-			label = "Blitz Icon Detail (Hub)",
-			offset = {
-				-1463,
-				319,
-			},
-			style = {
-				color = {
-					255,
-					248,
-					255,
-					15,
-				},
-				size = {
-					45,
-					45,
-				},
-			},
-			type = "rect",
-			values = {},
 		},
 		{
 			callbacks = {
@@ -928,6 +1006,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -956,6 +1035,106 @@ end\
 			values = {
 				material = "content/ui/materials/hud/interactions/icons/grenade",
 			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "ability.secondary.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "2nd_ability_icon_detail_hub",
+			label = "2nd Ability Icon Detail (Hub)",
+			offset = {
+				-1463,
+				319,
+			},
+			style = {
+				color = {
+					255,
+					248,
+					255,
+					15,
+				},
+				size = {
+					45,
+					45,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "blitz.icon",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				mourningstar = true,
+			},
+			id = "blitz_icon_detail_hub_copy",
+			label = "Blitz Icon Detail (Hub)",
+			offset = {
+				-1455,
+				327,
+			},
+			style = {
+				color = {
+					255,
+					248,
+					255,
+					15,
+				},
+				size = {
+					45,
+					45,
+				},
+			},
+			type = "rect",
+			values = {},
 		},
 		{
 			callbacks = {
@@ -993,6 +1172,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1042,6 +1222,15 @@ end\
 										255,
 										8,
 										8,
+									},
+									pct = 1,
+								},
+								{
+									color = {
+										255,
+										144,
+										0,
+										0,
 									},
 									pct = 0,
 								},
@@ -1131,6 +1320,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1176,10 +1366,10 @@ end\
 							list = {
 								{
 									color = {
-										0,
-										120,
-										220,
 										255,
+										144,
+										0,
+										0,
 									},
 									pct = 0,
 								},
@@ -1256,10 +1446,23 @@ end\
 						},
 					},
 					material = {
-						kind = "fixed",
+						body = "if sources.player_1 and sources.player_1.status and sources.player_1.status.toughness_broken then\
+    material = \"content/ui/materials/icons/circumstances/havoc/havoc_mutator_rotten_armor\"\
+else\
+    material = \"content/ui/materials/hud/interactions/icons/void_shield\"\
+end",
+						kind = "code",
 					},
 					opacity = {
 						kind = "fixed",
+					},
+					shift = {
+						body = "-- Toughness broken icon starts a bit higher, so to be centered, move it down a smidge\
+local toughness_broken_1 = sources.player_1.status.toughness_broken\
+if (toughness_broken_1 and toughness_broken_1 ~= 0) then\
+    shift = {0, 5}\
+end",
+						kind = "code",
 					},
 					visible = {
 						conditions = {
@@ -1273,6 +1476,24 @@ end\
 									},
 									op = "true",
 								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.toughness_broken",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "effects.toughness_regen_blocked",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
 							},
 						},
 						kind = "conditions",
@@ -1280,11 +1501,12 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
-			id = "toughness_detail_icon",
-			label = "Toughness Detail Icon",
+			id = "toughness_icon",
+			label = "Toughness Icon",
 			offset = {
 				-1614,
 				267,
@@ -1300,6 +1522,10 @@ end\
 					67,
 					67,
 				},
+				transition = {
+					fade_out = 0.20000000000000001,
+					linger = 0.5,
+				},
 			},
 			type = "rect",
 			values = {
@@ -1309,33 +1535,20 @@ end\
 		{
 			callbacks = {
 				value = {
-					opacity = {
+					shift = {
 						kind = "fixed",
 					},
 					visible = {
 						conditions = {
 							rows = {
 								{
-									join = "and",
+									join = "or",
 									lhs = {
-										field = "state.downed",
+										field = "effects.toughness_regen_blocked",
 										kind = "source",
 										source = "player_1",
 									},
-									op = "false",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "status.toughness",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
+									op = "true",
 								},
 							},
 						},
@@ -1343,36 +1556,27 @@ end\
 					},
 				},
 			},
-			gamemodes = {
-				meatgrinder = true,
-				mission = true,
-			},
-			id = "toughness_broken_icon",
-			label = "Toughness Broken Icon",
+			id = "toughness_regen_blocked_icon",
+			label = "Toughness Regen Blocked Icon",
 			offset = {
-				-1612,
-				272,
+				-1606,
+				271,
 			},
 			style = {
 				color = {
 					255,
-					114,
-					0,
+					251,
+					147,
 					0,
 				},
 				size = {
-					65,
-					65,
+					55,
+					55,
 				},
-				transition = {
-					fade_out = 0.20000000000000001,
-					linger = 0.5,
-				},
-				visible = false,
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/icons/circumstances/havoc/havoc_mutator_rotten_armor",
+				material = "content/ui/materials/icons/item_types/scars",
 			},
 		},
 		{
@@ -1465,6 +1669,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1484,6 +1689,85 @@ end\
 				size = {
 					158,
 					15,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 60,
+				max = 100,
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					current = {
+						field = "status.health_gold",
+						kind = "source",
+						source = "player_1",
+					},
+					max = {
+						kind = "fixed",
+					},
+					segments = {
+						field = "status.wounds_max",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.downed",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
+			id = "gilded_health_detail_bar",
+			label = "Gilded Health Detail Bar",
+			offset = {
+				-1492,
+				275,
+			},
+			style = {
+				bg_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					195,
+					195,
+					0,
+				},
+				orientation = "right_left",
+				size = {
+					158,
+					7,
 				},
 			},
 			type = "progress_bar",
@@ -1524,6 +1808,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1590,6 +1875,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1618,68 +1904,35 @@ end\
 			callbacks = {
 				value = {
 					color = {
-						kind = "thresholds",
-						thresholds = {
-							current = {
-								field = "status.health_percent",
-								kind = "source",
-								source = "player_1",
-								value = false,
-							},
-							list = {
-								{
-									color = {
-										255,
-										255,
-										137,
-										137,
-									},
-									pct = 5,
-								},
-								{
-									color = {
-										255,
-										255,
-										243,
-										137,
-									},
-									pct = 15,
-								},
-								{
-									color = {
-										255,
-										241,
-										255,
-										137,
-									},
-									pct = 25,
-								},
-								{
-									color = {
-										255,
-										188,
-										255,
-										137,
-									},
-									pct = 50,
-								},
-								{
-									color = {
-										255,
-										153,
-										255,
-										137,
-									},
-									pct = 75,
-								},
-							},
-							max = {
-								kind = "fixed",
-								value = 100,
-							},
-							payload = "color",
-							scale = "percent",
-						},
+						body = "if not (sources and sources.player_1 and sources.player_1.state) then\
+    return nil\
+end\
+\
+-- Steps for alive players\
+if sources.player_1.state.alive then\
+    local current_health_percent = sources.player_1.status and sources.player_1.status.health_percent\
+    -- Healthy [100-76]: Soft Green\
+    if current_health_percent > 75  then\
+        color = { 255, 153, 255, 137 }\
+    -- Healthy ish [75-51]: Yellowish Green\
+    elseif current_health_percent > 50 then\
+        color = { 255, 188, 255, 137 }\
+    -- Hurt [50-26]: Yellow\
+    elseif current_health_percent > 25 then\
+        color = { 255, 241, 255, 137 }\
+    -- Badly Wounded [25-16]: Orange\
+    elseif current_health_percent > 15 then\
+        color = { 255, 252, 184, 88 }\
+    -- down bad fr fr [15-0] Red\
+    else \
+        color = { 255, 255, 137, 137 }\
+    end\
+-- Faded out red if dead\
+else\
+    color = { 50, 255, 137, 137 }\
+end\
+",
+						kind = "code",
 					},
 					opacity = {
 						kind = "thresholds",
@@ -1709,68 +1962,30 @@ end\
 						},
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.requires_help",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 100,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.wounds",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-							},
-						},
-						kind = "conditions",
+						body = "setup({\
+    ally_icon_show_low_health = get_mod(\"hud_studio_owo\"):get(\"ally_icon_show_low_health\") or 100,\
+})\
+\
+-- Generated from the Condition Builder.\
+local held_1 = sources.keys.t.held\
+local health_percent_2 = sources.player_1.status.health_percent\
+local changed_2 = anim.changed(state, \"health_icon_visible_2\", health_percent_2)\
+local requires_help_3 = sources.player_1.state.requires_help\
+local health_4 = sources.player_1.status.health\
+local wounds_5 = sources.player_1.status.wounds\
+visible = (\
+    (held_1 and held_1 ~= 0)\
+    or changed_2\
+    or (requires_help_3 and requires_help_3 ~= 0)\
+    or (tonumber(health_4) ~= nil and tonumber(health_4) < state.ally_icon_show_low_health)\
+    or (tonumber(wounds_5) == 1)\
+) and true or false",
+						kind = "code",
 					},
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1804,6 +2019,53 @@ end\
 		{
 			callbacks = {
 				value = {
+					material = {
+						kind = "fixed",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "unkillable",
+			label = "Unkillable",
+			offset = {
+				-1561,
+				272,
+			},
+			style = {
+				color = {
+					255,
+					251,
+					147,
+					0,
+				},
+				size = {
+					69,
+					69,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/icons/difficulty/flat/difficulty_skull_malice",
+			},
+		},
+		{
+			callbacks = {
+				value = {
 					visible = {
 						conditions = {
 							rows = {
@@ -1827,6 +2089,7 @@ end\
 				},
 			},
 			gamemodes = {
+				expedition = true,
 				meatgrinder = true,
 				mission = true,
 			},
@@ -1980,6 +2243,15 @@ end\
 									},
 									op = "changed",
 								},
+								{
+									join = "or",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
 							},
 						},
 						kind = "conditions",
@@ -2084,8 +2356,11 @@ end\
 			callbacks = {
 				value = {
 					material = {
-						field = "equipment.ranged_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "ranged",
+						},
 						source = "player_1",
 					},
 					visible = {
@@ -2134,8 +2409,11 @@ end\
 			callbacks = {
 				value = {
 					material = {
-						field = "equipment.melee_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "melee",
+						},
 						source = "player_1",
 					},
 					visible = {
@@ -2269,12 +2547,107 @@ end\
 		{
 			callbacks = {
 				value = {
+					color = {
+						body = "setup({\
+    needs_help_color = {\
+        danger = {255, 255, 57, 57},\
+        corrupting = {177, 137, 56, 199},\
+        dark_fade = {177, 0, 0, 0},\
+        light_fade = {177, 255, 255, 255},\
+    }\
+})\
+\
+local requires_help_1 = sources.player_1.state.requires_help\
+if requires_help_1 then\
+    -- See the materials page\
+    if sources.player_1.state.grabbed then\
+        color = state.needs_help_color.light_fade\
+    elseif sources.player_1.state.consumed then\
+        color = state.needs_help_color.corrupting\
+    elseif sources.player_1.state.mutant_charged then\
+        color = state.needs_help_color.light_fade\
+    elseif sources.player_1.state.netted then\
+        color = state.needs_help_color.danger\
+    elseif sources.player_1.state.pounced then\
+        color = state.needs_help_color.danger\
+    elseif sources.player_1.state.warp_grabbed then\
+        color = state.needs_help_color.danger\
+    elseif sources.player_1.state.hogtied then\
+        color = state.needs_help_color.dark_fade\
+    elseif sources.player_1.state.being_revived then\
+        color = state.needs_help_color.light_fade\
+    else\
+        color = state.needs_help_color.danger\
+    end\
+end",
+						kind = "code",
+					},
 					material = {
-						kind = "fixed",
+						body = "--[[\
+setup({\
+    needs_help_icon = {\
+        grabbed = \"content/ui/materials/icons/portraits/minion_portraits/chaos_spawn_portrait\",\
+        consumed = \"content/ui/materials/icons/portraits/minion_portraits/beast_of_nurgle_portrait\",\
+        mutant_charged = \"content/ui/materials/icons/portraits/minion_portraits/chaos_mutant_portrait\",\
+        netted = \"content/ui/materials/icons/portraits/minion_portraits/renegade_trapper_portrait\",\
+        pounced = \"content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait\",\
+        warp_grabbed = \"content/ui/materials/icons/portraits/minion_portraits/chaos_daemonhost_portrait\",\
+        hogtied = \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\",\
+        being_revived = \"content/ui/materials/hud/interactions/icons/help\",\
+        default = \"content/ui/materials/icons/player_states/incapacitated\",\
+    }\
+})\
+]]\
+\
+-- Generated from the Condition Builder.\
+local requires_help_1 = sources.player_1.state.requires_help\
+if requires_help_1 then\
+    -- I didn't see a way to get player state as a string, then just do table access\
+    -- So here's this ugly elif chain\
+    -- I don't see a reason to have the states table in that case?\
+    if sources.player_1.state.grabbed then\
+        -- material = state.needs_help_icon.grabbed\
+        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_spawn_portrait\"\
+    elseif sources.player_1.state.consumed then\
+        -- material = state.needs_help_icon.consumed\
+        material = \"content/ui/materials/icons/portraits/minion_portraits/beast_of_nurgle_portrait\"\
+    elseif sources.player_1.state.mutant_charged then\
+        -- material = state.needs_help_icon.mutant_charged\
+        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_mutant_portrait\"\
+    elseif sources.player_1.state.netted then\
+        -- material = state.needs_help_icon.netted\
+        material = \"content/ui/materials/icons/portraits/minion_portraits/renegade_trapper_portrait\"\
+    elseif sources.player_1.state.pounced then\
+        -- material = state.needs_help_icon.pounced\
+        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait\"\
+    elseif sources.player_1.state.warp_grabbed then\
+        -- material = state.needs_help_icon.warp_grabbed\
+        material = \"content/ui/materials/icons/portraits/minion_portraits/chaos_daemonhost_portrait\"\
+    elseif sources.player_1.state.hogtied then\
+        -- material = state.needs_help_icon.hogtied\
+        material = \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\"\
+    elseif sources.player_1.state.being_revived then\
+        -- material = state.needs_help_icon.being_revived\
+        material = \"content/ui/materials/hud/interactions/icons/help\"\
+    else\
+        -- material = state.needs_help_icon.default\
+        material = \"content/ui/materials/icons/player_states/incapacitated\"\
+    end\
+end\
+",
+						kind = "code",
 					},
 					visible = {
 						conditions = {
 							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "use_needs_help_owo",
+									},
+									op = "true",
+								},
 								{
 									join = "and",
 									lhs = {
@@ -2290,39 +2663,39 @@ end\
 					},
 				},
 			},
-			id = "needs_help_enable_if_not_using_bdi",
-			label = "Needs Help (Enable if Not Using BDI)",
+			id = "needs_help_enable_in_variables_if_not_using_bdi",
+			label = "Needs Help (Enable in Variables if not using BDI)",
 			offset = {
-				-1563,
+				-1565,
 				269,
 			},
 			style = {
 				color = {
+					177,
 					255,
-					114,
-					0,
-					0,
+					255,
+					255,
 				},
 				size = {
 					75,
 					75,
 				},
-				visible = false,
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/icons/player_states/incapacitated",
+				material = "content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait",
 			},
 		},
 	},
 	offset = {
-		43,
-		-34,
+		45,
+		-30,
 	},
 	opacity = {
 		kind = "fixed",
 		value = 0.80000000000000004,
 	},
+	rate_cap = "data",
 	save_name = "owo_ally_icons_highlight",
 	scale_anchor = "origin",
 	screen_anchor = "left",
@@ -2334,7 +2707,161 @@ end\
 	transition = {
 		fade_out = 0.25,
 	},
-	version = 6,
+	variables = {
+		{
+			binding = {
+				kind = "fixed",
+				value = "false",
+			},
+			exposed = true,
+			id = "use_needs_help_owo",
+			options = {
+				"true",
+				"false",
+			},
+			type = "enum",
+		},
+		{
+			binding = {
+				kind = "fixed",
+				value = "true",
+			},
+			exposed = true,
+			id = "shift_left_if_empty_space",
+			options = {
+				"true",
+				"false",
+			},
+			type = "enum",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "ability.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_ability",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "ability.secondary.is_equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_2nd_ability",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.is_ready",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "blitz.count",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = 0,
+									},
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_blitz",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.ranged_uses_ammo",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "uses_ammo",
+			type = "bool",
+		},
+		{
+			binding = {
+				body = "value = workspace.check_if_a_teammate_is_on_their_last_wound()",
+				kind = "code",
+				value = false,
+			},
+			id = "teammate_on_last_wound",
+			type = "bool",
+		},
+	},
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {

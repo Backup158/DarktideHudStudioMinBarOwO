@@ -6,6 +6,7 @@ return {
 		1080,
 	},
 	gamemodes = {
+		expedition = true,
 		meatgrinder = true,
 		mission = true,
 	},
@@ -14,7 +15,8 @@ return {
 	label = "OwO Player Panel Icons and Progress Bars",
 	library_label = "OwO Player Panel Icons and Progress Bars",
 	localizations = {},
-	mod_version = 3,
+	member_id = "owo_player_panel_icons_and_progress_bars",
+	mod_version = 5,
 	name = "owo_player_panel_icons_and_progress_bars",
 	nodes = {
 		{
@@ -824,7 +826,7 @@ return {
 		},
 	},
 	offset = {
-		62,
+		60,
 		-30,
 	},
 	opacity = {
@@ -848,13 +850,12 @@ Progress bars are below.",
 		"peril",
 		"ability",
 		"stimm",
-		"broker",
 		"cum",
 	},
 	transition = {
 		fade_out = 0.20000000000000001,
 	},
-	version = 6,
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {
@@ -874,5 +875,6 @@ Progress bars are below.",
 			},
 		},
 		kind = "conditions",
+		on = false,
 	},
 }

@@ -6,6 +6,7 @@ return {
 		1080,
 	},
 	gamemodes = {
+		expedition = true,
 		meatgrinder = true,
 		mission = true,
 	},
@@ -14,15 +15,19 @@ return {
 	label = "OwO Ammo",
 	library_label = "OwO Ammo",
 	localizations = {},
-	mod_version = 4,
+	member_id = "owo_ammo",
+	mod_version = 6,
 	name = "owo_ammo",
 	nodes = {
 		{
 			callbacks = {
 				value = {
 					material = {
-						field = "equipment.ranged_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "ranged",
+						},
 						source = "player_1",
 					},
 					size = {
@@ -1071,6 +1076,41 @@ visible = (\
 									},
 									op = "true",
 								},
+								{
+									join = "or",
+									lhs = {
+										field = "equipment.melee_uses_special_charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+									rhs = {
+										kind = "fixed",
+										value = "true",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.progress_percent_to_melee_special_charge",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "increased",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.progress_percent_to_melee_special_charge",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">=",
+									rhs = {
+										kind = "fixed",
+										value = 90,
+									},
+								},
 							},
 						},
 						kind = "conditions",
@@ -1120,7 +1160,7 @@ visible = (\
 	tags = {
 		"ammo",
 	},
-	version = 6,
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {

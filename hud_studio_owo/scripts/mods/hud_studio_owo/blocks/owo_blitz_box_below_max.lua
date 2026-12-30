@@ -6,6 +6,7 @@ return {
 		1080,
 	},
 	gamemodes = {
+		expedition = true,
 		meatgrinder = true,
 		mission = true,
 	},
@@ -14,9 +15,241 @@ return {
 	label = "OwO Blitz Box (Below Max)",
 	library_label = "OwO Blitz Box (Below Max)",
 	localizations = {},
-	mod_version = 3,
+	member_id = "owo_blitz_box_below_max",
+	mod_version = 6,
 	name = "owo_blitz_box_below_max",
 	nodes = {
+		{
+			callbacks = {
+				value = {
+					material = {
+						kind = "fixed",
+					},
+					size = {
+						kind = "fixed",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			classes = {
+				dauntless = true,
+			},
+			id = "sister_faith",
+			label = "Sister Faith",
+			offset = {
+				81,
+				828,
+			},
+			style = {
+				color = {
+					255,
+					237,
+					255,
+					15,
+				},
+				size = {
+					62,
+					62,
+				},
+				visible = false,
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/icons/faith",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					shift = {
+						body = "-- Shift up if only second ability is equipped without primary\
+if vars.shift_if_empty_space and not (sources and sources.player_1 and sources.player_1.ability and sources.player_1.ability.is_equipped) then\
+    shift = {0, -21}\
+end",
+						kind = "code",
+					},
+					text = {
+						field = "ability.secondary.charges",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "inspect.held",
+										kind = "source",
+										source = "actions",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "ability.charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "decreased",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "ability.secondary.charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "decreased",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			classes = {
+				dauntless = true,
+			},
+			id = "sister_2nd_ability_uses_available",
+			label = "Sister 2nd Ability Uses Available",
+			offset = {
+				77,
+				849,
+			},
+			style = {
+				hide_when = "zero",
+				prefix = " ",
+				segment_order = {
+					1,
+				},
+				shadow = true,
+				size = {
+					160,
+					22,
+				},
+				transition = {
+					fade_out = 0.40000000000000002,
+					linger = 0.20000000000000001,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				text = "Text",
+				value_mode = "chain",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					text = {
+						field = "ability.charges",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "t.held",
+										kind = "source",
+										source = "keys",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "inspect.held",
+										kind = "source",
+										source = "actions",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "ability.charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "decreased",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "ability.secondary.charges",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "decreased",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			classes = {
+				dauntless = true,
+			},
+			id = "sister_ability_uses_available_copy",
+			label = "Sister Ability Uses Available",
+			offset = {
+				81,
+				828,
+			},
+			style = {
+				hide_when = "zero",
+				prefix = " ",
+				segment_order = {
+					1,
+				},
+				shadow = true,
+				size = {
+					160,
+					22,
+				},
+				transition = {
+					fade_out = 0.40000000000000002,
+					linger = 0.20000000000000001,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				text = "Text",
+				value_mode = "chain",
+			},
+		},
 		{
 			callbacks = {
 				value = {
@@ -46,11 +279,11 @@ return {
 					},
 				},
 			},
-			id = "blitz_icon",
+			id = "blitz_icon_copy",
 			label = "Blitz Icon",
 			offset = {
-				73,
-				820,
+				81,
+				828,
 			},
 			style = {
 				color = {
@@ -599,19 +832,44 @@ return {
 	save_name = "owo_blitz_box_below_max",
 	scale_anchor = "center",
 	screen_anchor = "bottom",
-	summary = "Show blitz count when last is in hand. Show all on hotkey and inspect. Progress does not include talents because go die.",
+	summary = "Show blitz count when last is in hand. Show all on hotkey and inspect. Progress does not include talents because go die.\
+Also shows amount of available uses of Sister Novitiate abilities (on demand only)",
 	tags = {
 		"blitz",
 	},
 	transition = {
 		fade_out = 0.20000000000000001,
 	},
-	version = 6,
+	variables = {
+		{
+			binding = {
+				kind = "fixed",
+				value = "true",
+			},
+			exposed = true,
+			id = "shift_if_empty_space",
+			options = {
+				"true",
+				"false",
+			},
+			type = "enum",
+		},
+	},
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {
 				{
-					join = "and",
+					join = "or",
+					lhs = {
+						field = "t.held",
+						kind = "source",
+						source = "keys",
+					},
+					op = "true",
+				},
+				{
+					join = "or",
 					lhs = {
 						field = "blitz.count",
 						kind = "source",
@@ -642,11 +900,56 @@ return {
 				{
 					join = "or",
 					lhs = {
-						field = "t.held",
+						field = "identity.id",
 						kind = "source",
-						source = "keys",
+						source = "player_1",
 					},
-					op = "true",
+					op = "==",
+					rhs = {
+						kind = "fixed",
+						value = "dauntless",
+					},
+				},
+				{
+					join = "and",
+					lhs = {
+						field = "ability.charges",
+						kind = "source",
+						source = "player_1",
+					},
+					op = "<",
+					rhs = {
+						field = "ability.max_charges",
+						kind = "source",
+						source = "player_1",
+					},
+				},
+				{
+					join = "or",
+					lhs = {
+						field = "identity.id",
+						kind = "source",
+						source = "player_1",
+					},
+					op = "==",
+					rhs = {
+						kind = "fixed",
+						value = "dauntless",
+					},
+				},
+				{
+					join = "and",
+					lhs = {
+						field = "ability.secondary.charges",
+						kind = "source",
+						source = "player_1",
+					},
+					op = "<",
+					rhs = {
+						field = "ability.secondary.max_charges",
+						kind = "source",
+						source = "player_1",
+					},
 				},
 			},
 		},

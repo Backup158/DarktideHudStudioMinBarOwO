@@ -99,6 +99,8 @@ Elements marked [ODO] only appear when using the hotkey.
         - lol just kidding, you can open the code and edit those thresholds if you'd rather have it earlier/later.
 
 ### Player Panel - Icons and Progress
+![Player Panel Icons - Preview](../hud_studio_owo/hud_studio_blocks/previews/owo_player_panel_icons_and_progress_bars.dds)
+
 Alternative version of player panel with no text, focusing on cooldown availability. These can appear on demand, but note that some of them will still be hidden when the value is high enough (such as Stamina >= 50% still being hidden).
 
 From left to right, top to bottom:
@@ -160,6 +162,8 @@ From left to right, top to bottom:
 ![player icon ability ready and stimm recharging](./assets/images/owo_hud_player_icon_ability_ready_stimm_recharging.png)
 
 ### Ammo
+![Ammo - Preview](../hud_studio_owo/hud_studio_blocks/previews/owo_ammo.dds)
+
 These appear on hotkey and inspecting the relevant weapon. All of these show value by color-coding.
 - Special Ammo
     - Appears when holding the load special ammo button while the ranged weapon is out
@@ -192,6 +196,8 @@ There are disabled options which show the raw numbers.
 ![player panel ammo special](./assets/images/owo_hud_ammo_special.png)
 
 ### Blitz Box (Below Max)
+![Blitz Box - Preview](../hud_studio_owo/hud_studio_blocks/previews/owo_blitz_box_below_max.dds)
+
 All will appear on holding hotkey T
 - [ODO] Blitz Icon
     - I know what blitz I have equipped.
@@ -238,9 +244,9 @@ Low opacity numbers for a quick glance while fighting. These don't have any hotk
 ![peril](./assets/images/owo_hud_peril.png)
 
 ### Ally Icons
-Appears if alive and not a bot
-
 ![ally panel](./assets/images/owo_hud_ally_panel_icons.png)
+
+Appears if alive and not a bot
 
 - Player Status Needs Help
     - Net, dog, etc.
@@ -303,21 +309,25 @@ Appears if alive and not a bot
         - Uses colors from RecolorStimms if you have that installed
         - To use vanilla colors, duplicate the block --> go to this node --> Rectangle Style --> Color --> Change "Code" to "Data Source"
 
-![ally panel with health icon](./assets/images/owo_hud_ally_panel_context.png)
-
 *Ally with low health.*
 
-![Ally Panel with a broken shield icon](./assets/images/owo_hud_ally_panel_toughness.png)
+![ally panel with health icon](./assets/images/owo_hud_ally_panel_context.png)
 
 *Ally with broken toughness.*
 
-![Ally Panel with a health icon, crossed out by swords](./assets/images/owo_hud_ally_panel_wound.png)
+![Ally Panel with a broken shield icon](./assets/images/owo_hud_ally_panel_toughness.png)
 
 *Ally on their last wound, and ally downed.*
+
+![Ally Panel with a health icon, crossed out by swords](./assets/images/owo_hud_ally_panel_wound.png)
+
+*Force shown team panel.*
 
 ![Ally Panel shown for the whole team](./assets/images/owo_hud_ally_panel_show.png)
 
 ### Ally Icons Highlight
+![Ally Icons Highlight - Preview](../hud_studio_owo/hud_studio_blocks/previews/owo_ally_icons_highlight.dds)
+
 Alternative of Ally Icons. It's essentially an alternative layout. Here's the differences:
 - Toughness and Health icons increased in size, becoming the focus of the panel.
 - Equipment is still under the health bar detail.
