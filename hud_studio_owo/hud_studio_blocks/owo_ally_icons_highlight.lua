@@ -11,9 +11,106 @@ return {
 	library_label = "OwO Ally Icons Highlight",
 	localizations = {},
 	member_id = "owo_ally_icons_highlight",
-	mod_version = 19,
+	mod_version = 20,
 	name = "owo_ally_icons_highlight",
 	nodes = {
+		{
+			callbacks = {
+				value = {
+					text2 = {
+						field = "materials.scrap_count",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						kind = "variable",
+						variable = "hotkey_held",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+			},
+			id = "expeditions_salvage_detail",
+			label = "Expeditions Salvage Detail",
+			offset = {
+				-1328,
+				286,
+			},
+			style = {
+				color = {
+					255,
+					225,
+					220,
+					190,
+				},
+				font_size = 19,
+				hide_when2 = "zero",
+				prefix2 = "",
+				segment_order = {
+					2,
+				},
+				shadow = true,
+				size = {
+					160,
+					22,
+				},
+			},
+			type = "text",
+			values = {
+				mode2 = "fixed",
+				value_mode = "chain",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					text = {
+						field = "materials.loot_count",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						kind = "variable",
+						variable = "hotkey_held",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+			},
+			id = "expeditions_tech_detail",
+			label = "Expeditions Tech Detail",
+			offset = {
+				-1328,
+				270,
+			},
+			style = {
+				color = {
+					255,
+					225,
+					220,
+					190,
+				},
+				font_size = 19,
+				hide_when = "zero",
+				prefix = " ",
+				segment_order = {
+					1,
+				},
+				shadow = true,
+				size = {
+					160,
+					22,
+				},
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				text = "Text",
+				value_mode = "chain",
+			},
+		},
 		{
 			callbacks = {
 				value = {
@@ -368,6 +465,37 @@ end",
 										value = 1,
 									},
 								},
+								{
+									join = "or",
+									lhs = {
+										field = "ability.resource_pool.max_resource",
+										kind = "source",
+										source = "player_1",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "ability.resource_pool.resource",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "decreased",
+								},
 							},
 						},
 						kind = "conditions",
@@ -379,8 +507,8 @@ end",
 				meatgrinder = true,
 				mission = true,
 			},
-			id = "ability_chargefaith_detail",
-			label = "Ability Charge/Faith Detail",
+			id = "ability_chargefaith_detail_and_unkillable_drain",
+			label = "Ability Charge/Faith Detail and Unkillable Drain",
 			offset = {
 				-1387,
 				318,
@@ -1690,6 +1818,58 @@ end",
 			callbacks = {
 				value = {
 					color = {
+						kind = "fixed",
+					},
+					opacity = {
+						kind = "fixed",
+					},
+					visible = {
+						body = "-- Buffs is player only\
+-- I don't even know if this is the correct buff name for Miraculous Resilience.\
+if sources.player_1.buffs and sources.player_1.buffs.id then\
+    echo(sources.player_1.buffs.id)\
+    visible = (\
+        (sources.player_1.buffs.id == \"dauntless_passive_resist_death_effect\")\
+        and (sources.player_1.buffs.is_active and sources.player_1.buffs.is_active ~= 0)\
+    ) and true or false\
+end",
+						kind = "code",
+					},
+				},
+			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
+			id = "do_not_use_swan_song_miraculous_resilience",
+			label = "[DO NOT USE] Swan Song (Miraculous Resilience)",
+			offset = {
+				-1562,
+				274,
+			},
+			style = {
+				color = {
+					255,
+					250,
+					255,
+					78,
+				},
+				size = {
+					70,
+					60,
+				},
+				visible = false,
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/icons/faith",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					color = {
 						body = "if not (sources and sources.player_1 and sources.player_1.state) then\
     return nil\
 end\
@@ -1892,7 +2072,8 @@ end\
     needs_help_color = {\
         danger = {255, 255, 57, 57},\
         corrupting = {211, 137, 56, 199},\
-        dark_fade = {211, 0, 0, 0},\
+        -- Black is too hard to see on a... black background\
+        dark_fade = {211, 188, 188, 188},\
         light_fade = {211, 255, 255, 255},\
     },\
     needs_help_icon_to_color = {\
@@ -1938,10 +2119,11 @@ material = state.needs_help_icon[vars.current_player_state] or state.needs_help_
         consumed = \"icon_is_bigger_so_make_smaller\", -- nurgle corruption\
         mutant_charged = \"icon_is_bigger_so_make_smaller\", -- melee_hand\
         netted = \"icon_is_bigger_so_make_smaller\", -- smiter\
-        -- Difficulty skulls are already big\
+        -- Difficulty skulls are already small\
         --warp_grabbed = \"\",\
         --hogtied = \"\",\
-        being_revived = \"icon_is_bigger_so_make_smaller\", -- help hand\
+        -- Hand is already small\
+        --being_revived = \"icon_is_bigger_so_make_smaller\", -- help hand\
     },\
 })\
 \
@@ -1961,10 +2143,11 @@ end",
         consumed = \"icon_is_bigger_so_make_smaller\", -- nurgle corruption\
         mutant_charged = \"icon_is_bigger_so_make_smaller\", -- melee_hand\
         netted = \"icon_is_bigger_so_make_smaller\", -- smiter\
-        -- Difficulty skulls are already big\
+        -- Difficulty skulls are already small\
         --warp_grabbed = \"\",\
         --hogtied = \"\",\
-        being_revived = \"icon_is_bigger_so_make_smaller\", -- help hand\
+        -- Help is already small\
+        --being_revived = \"icon_is_bigger_so_make_smaller\", -- help hand\
     },\
 })\
 \

@@ -16,7 +16,7 @@ return {
 	library_label = "OwO Player only Panel",
 	localizations = {},
 	member_id = "owo_player_only_panel",
-	mod_version = 11,
+	mod_version = 12,
 	name = "owo_player_only_panel",
 	nodes = {
 		{
@@ -506,20 +506,8 @@ return {
 						kind = "fixed",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "effects.unkillable",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "player_is_unkillable",
 					},
 				},
 			},
@@ -1073,8 +1061,13 @@ visible = (\
     (not (is_ready_1 and is_ready_1 ~= 0))\
     and (tonumber(progress_percent_to_next_charge_2) ~= nil and tonumber(progress_percent_to_next_charge_2) > 80)\
     or (held_3 and held_3 ~= 0)\
+    -- Decreased and below threshold\
     or decreased_4\
     and (tonumber(resource_5) ~= nil and tonumber(resource_5) < state.player_show_faith_threshold_flash)\
+    -- Miraculous Reidfkanymore. The Swan Song. I can't check the buff it seems, so I'll just do unkillable + faith decreasing\
+    or (vars.player_is_unkillable and vars.player_is_unkillable ~= 0\
+        and decreased_4\
+    )\
 ) and true or false",
 						kind = "code",
 					},
@@ -1271,6 +1264,63 @@ color = workspace.get_stim_color(sources.player_1)",
 			update_rate = "data",
 			values = {},
 		},
+		{
+			callbacks = {
+				value = {
+					text = {
+						field = "materials.loot_count",
+						kind = "source",
+						source = "player_1",
+					},
+					text2 = {
+						field = "materials.scrap_count",
+						kind = "source",
+						source = "player_1",
+					},
+					visible = {
+						kind = "variable",
+						variable = "hotkey_held",
+					},
+				},
+			},
+			id = "expeditions_techsalvage_detail",
+			label = "Expeditions Tech/Salvage Detail",
+			offset = {
+				-98,
+				166,
+			},
+			style = {
+				align = "bottom_left",
+				color = {
+					255,
+					225,
+					220,
+					190,
+				},
+				font_size = 19,
+				hide_when = "zero",
+				hide_when2 = "zero",
+				prefix = " ",
+				prefix2 = "",
+				segment_order = {
+					1,
+					2,
+				},
+				shadow = true,
+				size = {
+					160,
+					22,
+				},
+				suffix = " ",
+			},
+			type = "text",
+			values = {
+				mode = "fixed",
+				mode2 = "fixed",
+				text = "Text",
+				value_mode = "chain",
+			},
+		},
 	},
 	offset = {
 		-22,
@@ -1348,6 +1398,32 @@ value = (\
 				value = false,
 			},
 			id = "show_health_detail",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "player_is_unkillable",
 			type = "bool",
 		},
 	},
