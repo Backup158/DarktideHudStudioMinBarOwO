@@ -1,4 +1,5 @@
-# 1.5.0 - 2026-12-xxx
+# 1.5.0 - 2027-01-01
+*I'll update the docs... eventually.*
 ## New
 - Blitz Box (Below Max)
     - When playing as Sister Novitiate, it will show the amount of ability uses available
