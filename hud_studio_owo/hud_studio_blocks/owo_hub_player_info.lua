@@ -14,7 +14,7 @@ return {
 	library_label = "OwO Hub Player Info",
 	localizations = {},
 	member_id = "owo_hub_player_info",
-	mod_version = 6,
+	mod_version = 7,
 	name = "owo_hub_player_info",
 	nodes = {
 		{
@@ -159,7 +159,7 @@ return {
 						source = "player_1",
 					},
 					shift = {
-						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						body = "shift = workspace.shift_left_for_abilities_and_keystone(vars.has_2nd_ability, vars.has_blitz, vars.has_ability, vars.has_keystone)",
 						kind = "code",
 					},
 				},
@@ -167,7 +167,7 @@ return {
 			id = "secondary_weapon_ranged",
 			label = "Secondary Weapon (Ranged)",
 			offset = {
-				479,
+				534,
 				162,
 			},
 			style = {
@@ -199,7 +199,7 @@ return {
 						source = "player_1",
 					},
 					shift = {
-						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						body = "shift = workspace.shift_left_for_abilities_and_keystone(vars.has_2nd_ability, vars.has_blitz, vars.has_ability, vars.has_keystone)",
 						kind = "code",
 					},
 				},
@@ -207,7 +207,7 @@ return {
 			id = "primary_weapon_melee",
 			label = "Primary Weapon (Melee)",
 			offset = {
-				322,
+				370,
 				161,
 			},
 			style = {
@@ -226,6 +226,88 @@ return {
 			values = {
 				clip_amount = 75,
 				uv = "flip_none",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						field = "talents.keystone.icon",
+						kind = "source",
+						options = {
+							fill_behaviour = "full",
+							mask = "circle_frame_horde_mask",
+						},
+						source = "player_1",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+					visible = {
+						kind = "variable",
+						variable = "has_keystone",
+					},
+				},
+			},
+			id = "keystone",
+			label = "Keystone",
+			offset = {
+				313,
+				165,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					63,
+					63,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					material = {
+						kind = "fixed",
+					},
+					shift = {
+						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
+						kind = "code",
+					},
+					visible = {
+						kind = "variable",
+						variable = "has_keystone",
+					},
+				},
+			},
+			id = "keystone_border",
+			label = "Keystone Border",
+			offset = {
+				313,
+				165,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					65,
+					65,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/icons/talents/menu/frame_inactive",
 			},
 		},
 		{
@@ -331,8 +413,8 @@ return {
 			id = "blitz_copy",
 			label = "Blitz",
 			offset = {
-				266,
-				170,
+				255,
+				164,
 			},
 			style = {
 				color = {
@@ -358,8 +440,7 @@ return {
 						source = "player_1",
 					},
 					shift = {
-						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
-						kind = "code",
+						kind = "fixed",
 					},
 				},
 			},
@@ -393,8 +474,7 @@ return {
 						source = "player_1",
 					},
 					shift = {
-						body = "shift = workspace.shift_left_for_abilities(vars.has_2nd_ability, vars.has_blitz, vars.has_ability)",
-						kind = "code",
+						kind = "fixed",
 					},
 					visible = {
 						conditions = {
@@ -547,9 +627,9 @@ return {
 						conditions = {
 							rows = {
 								{
-									join = "and",
+									join = "or",
 									lhs = {
-										field = "blitz.is_active",
+										field = "blitz.id",
 										kind = "source",
 										source = "player_1",
 									},
@@ -605,6 +685,35 @@ return {
 			id = "has_ability",
 			type = "bool",
 		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "talents.keystone.equipped",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "has_keystone",
+			type = "bool",
+		},
 	},
 	version = 10,
+	visible = {
+		kind = "conditions",
+	},
 }

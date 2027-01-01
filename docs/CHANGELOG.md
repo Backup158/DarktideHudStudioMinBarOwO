@@ -19,8 +19,8 @@
         - Orange arrows overlayed the toughness bar
         - When affected, the overlay and the actual toughness bar appear
 - Player Hub Panel
-    - Now shifts things to close the empty space if an ability slot is unused
-    - This can be disabled in a variable, to set like it was before (with the gaps)
+    - Now shifts things to close the empty space if an ability slot is unused. This can be disabled in a variable, to work like as it did before (with the gaps)
+    - Has a keystone icon.
 - Ally Icon Highlight
     - Needs help indicator has been expanded
         - No longer force hidden by default. It's now controlled by a conditional variable. By default, variable is off; edit it to show this (since it's similar to using Better Downed Icons)
@@ -66,7 +66,10 @@
     - Health icon and details also appear when you pull out a heal stimm or med crate
     - Combined toughness icon and toughness break for simplicity, which means the toughness icon will linger
     - Toughness icon now also appears when toughness regen is blocked
-    - BDI at home is now under last wound
+    - BDI at home now appears below last wound.
+    - Hub overlay can now be disabled with a variable
+        - This structure looks kinda shit. Player Hub Panel looks better IMO. I'll leave this here, but am deprecating it.
+        - Widened weapon icons to make the proportions better,
 - Ammo
     - Melee Special icon now also appears when recharging from 90-100%, then disappears when full
 ## Fixed

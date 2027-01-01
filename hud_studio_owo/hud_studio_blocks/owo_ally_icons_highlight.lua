@@ -11,7 +11,7 @@ return {
 	library_label = "OwO Ally Icons Highlight",
 	localizations = {},
 	member_id = "owo_ally_icons_highlight",
-	mod_version = 18,
+	mod_version = 19,
 	name = "owo_ally_icons_highlight",
 	nodes = {
 		{
@@ -1822,10 +1822,6 @@ end\
 		},
 		{
 			callbacks = {
-				style = {
-					body = "",
-					kind = "code",
-				},
 				value = {
 					color = {
 						kind = "fixed",
@@ -1890,10 +1886,6 @@ end\
 		},
 		{
 			callbacks = {
-				style = {
-					body = "",
-					kind = "code",
-				},
 				value = {
 					color = {
 						body = "setup({\
@@ -2125,7 +2117,7 @@ end",
 					255,
 				},
 				size = {
-					100,
+					117,
 					50,
 				},
 			},
@@ -2185,7 +2177,7 @@ end",
 					255,
 				},
 				size = {
-					100,
+					117,
 					50,
 				},
 			},
@@ -2285,10 +2277,6 @@ end",
 				size = {
 					45,
 					45,
-				},
-				transition = {
-					fade_out = 0.20000000000000001,
-					linger = 0.10000000000000001,
 				},
 			},
 			type = "rect",

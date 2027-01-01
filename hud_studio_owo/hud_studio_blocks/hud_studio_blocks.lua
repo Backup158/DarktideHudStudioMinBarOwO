@@ -221,7 +221,7 @@ end",
     if has_ability then\
         return {0, 0}\
     else\
-        return {-45, 0}\
+        return {-58, 0}\
     end\
 else\
     -- If no blitz, then check for 2nd ability\
@@ -229,9 +229,9 @@ else\
         if has_2nd_ability and has_ability then\
             return {0, 0}\
         elseif (not has_2nd_ability and not has_ability) then\
-            return {-90, 0}\
+            return {-110, 0}\
         else\
-            return {-45, 0}\
+            return {-58, 0}\
         end\
     else\
         return {0, 0}\
@@ -396,6 +396,7 @@ return false",
     end\
 end\
 ",
+			exported = true,
 			name = "get_given_player_state_as_string",
 			params = {
 				{
@@ -408,6 +409,49 @@ end\
 				{
 					description = "state_name",
 					type = "string",
+				},
+			},
+			setup = "",
+		},
+		{
+			body = "if vars.shift_left_if_empty_space then\
+    local shift_for_abilties = workspace.shift_left_for_abilities(has_2nd_ability, has_blitz, has_ability)\
+    if not has_keystone then\
+        return {shift_for_abilties[1] - 50, shift_for_abilties[2]}\
+    else\
+        return shift_for_abilties\
+    end\
+end\
+\
+return {0, 0}",
+			exported = true,
+			name = "shift_left_for_abilities_and_keystone",
+			params = {
+				{
+					description = "If second ability is equipped.",
+					name = "has_2nd_ability",
+					type = "boolean",
+				},
+				{
+					description = "If blitz is equipped.",
+					name = "has_blitz",
+					type = "boolean",
+				},
+				{
+					description = "If ability is equipped.",
+					name = "has_ability",
+					type = "boolean",
+				},
+				{
+					description = "If first keystone is equipped.",
+					name = "has_keystone",
+					type = "boolean",
+				},
+			},
+			returns = {
+				{
+					description = "Shift number pair",
+					type = "table",
 				},
 			},
 			setup = "",
