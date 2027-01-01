@@ -38,6 +38,7 @@
                 - Being revived (Hand icon)
             - Faded Black
                 - Hogtied (Skull icon)
+        - Also comes with a background shadow
     - Shows 2nd ability icon and count [ODO]
     - Shows gilded health as an overlaid bar on top of the health bar detail [ODO]
     - Shows Unkillable indicator
@@ -65,8 +66,9 @@
     - Health icon and details also appear when you pull out a heal stimm or med crate
     - Combined toughness icon and toughness break for simplicity, which means the toughness icon will linger
     - Toughness icon now also appears when toughness regen is blocked
+    - BDI at home is now under last wound
 - Ammo
-    - Melee Special icon appears when recharging from 90-100%, then disappears when full
+    - Melee Special icon now also appears when recharging from 90-100%, then disappears when full
 ## Fixed
 - Heal Stimm indicator
     - I don't think that actually worked before

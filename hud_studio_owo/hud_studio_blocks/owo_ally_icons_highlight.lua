@@ -11,7 +11,7 @@ return {
 	library_label = "OwO Ally Icons Highlight",
 	localizations = {},
 	member_id = "owo_ally_icons_highlight",
-	mod_version = 17,
+	mod_version = 18,
 	name = "owo_ally_icons_highlight",
 	nodes = {
 		{
@@ -310,7 +310,7 @@ color = workspace.get_stim_color(sources.player_1)",
 if player_class_id == \"dauntless\" then\
     text = math.round_down_with_precision(sources.player_1.ability.resource_pool.resource)\
 else\
-    text = tostring(sources.player_1.ability.progress_percent_to_next_charge)..\"%\"\
+    text = tostring(math.round_down_with_precision(sources.player_1.ability.progress_percent_to_next_charge))..\"%\"\
 end",
 						kind = "code",
 					},
@@ -1359,37 +1359,8 @@ end",
 						kind = "code",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										kind = "variable",
-										variable = "hotkey_held",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.toughness_broken",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "effects.toughness_regen_blocked",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "show_toughness_icon",
 					},
 				},
 			},
@@ -1432,20 +1403,8 @@ end",
 						kind = "fixed",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "or",
-									lhs = {
-										field = "effects.toughness_regen_blocked",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "player_toughness_regen_is_blocked",
 					},
 				},
 			},
@@ -1789,26 +1748,8 @@ end\
 						},
 					},
 					visible = {
-						body = "setup({\
-    ally_icon_show_low_health = get_mod(\"hud_studio_owo\"):get(\"ally_icon_show_low_health\") or 100,\
-})\
-\
--- Generated from the Condition Builder.\
-local held_1 = sources.keys.t.held\
-local health_percent_2 = sources.player_1.status.health_percent\
-local changed_2 = anim.changed(state, \"health_icon_visible_2\", health_percent_2)\
-local requires_help_3 = sources.player_1.state.requires_help\
-local health_4 = sources.player_1.status.health\
-local wounds_5 = sources.player_1.status.wounds\
-visible = (\
-    (held_1 and held_1 ~= 0)\
-    or changed_2\
-    or (requires_help_3 and requires_help_3 ~= 0 and (not sources.player_1.state.hogtied))\
-    or (tonumber(health_4) ~= nil and tonumber(health_4) < state.ally_icon_show_low_health)\
-    or (tonumber(wounds_5) == 1)\
-    or (workspace.player_1_is_holding_heal())\
-) and true or false",
-						kind = "code",
+						kind = "variable",
+						variable = "show_health_icon",
 					},
 				},
 			},
@@ -1851,20 +1792,8 @@ visible = (\
 						kind = "fixed",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "effects.unkillable",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						kind = "variable",
+						variable = "player_is_unkillable",
 					},
 				},
 			},
@@ -1893,26 +1822,221 @@ visible = (\
 		},
 		{
 			callbacks = {
+				style = {
+					body = "",
+					kind = "code",
+				},
 				value = {
+					color = {
+						kind = "fixed",
+					},
+					material = {
+						kind = "fixed",
+					},
+					shift = {
+						kind = "fixed",
+					},
+					size = {
+						kind = "fixed",
+					},
 					visible = {
 						conditions = {
 							rows = {
 								{
-									join = "or",
+									join = "and",
 									lhs = {
-										field = "status.wounds",
+										kind = "variable",
+										variable = "use_needs_help_owo",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "state.requires_help",
 										kind = "source",
 										source = "player_1",
 									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
+									op = "true",
 								},
 							},
 						},
 						kind = "conditions",
+					},
+				},
+			},
+			id = "needs_help_shadow_enable_in_variables",
+			label = "Needs Help Shadow (Enable in Variables)",
+			offset = {
+				-1565,
+				269,
+			},
+			style = {
+				color = {
+					147,
+					0,
+					0,
+					0,
+				},
+				size = {
+					75,
+					75,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/textures/frames/horde/circle_frame_horde_mask",
+			},
+		},
+		{
+			callbacks = {
+				style = {
+					body = "",
+					kind = "code",
+				},
+				value = {
+					color = {
+						body = "setup({\
+    needs_help_color = {\
+        danger = {255, 255, 57, 57},\
+        corrupting = {211, 137, 56, 199},\
+        dark_fade = {211, 0, 0, 0},\
+        light_fade = {211, 255, 255, 255},\
+    },\
+    needs_help_icon_to_color = {\
+        grabbed = \"light_fade\",\
+        consumed = \"corrupting\",\
+        mutant_charged = \"light_fade\",\
+        netted = \"danger\",\
+        warp_grabbed = \"danger\",\
+        hogtied = \"dark_fade\",\
+        being_revived = \"light_fade\",\
+    },\
+})\
+\
+color = state.needs_help_color[state.needs_help_icon_to_color[vars.current_player_state]]\
+",
+						kind = "code",
+					},
+					material = {
+						body = "setup({\
+    needs_help_icon = {\
+        grabbed = \"content/ui/materials/icons/weapons/actions/melee_hand\",\
+        consumed = \"content/ui/materials/icons/circumstances/nurgle_manifestation_01\",\
+        mutant_charged = \"content/ui/materials/icons/weapons/actions/melee_hand\",\
+        netted = \"content/ui/materials/icons/weapons/actions/smiter\", -- Smiter is a melee boom that looks like a net, kinda...\
+        pounced = \"content/ui/materials/icons/circumstances/hunting_grounds_01\",\
+        warp_grabbed = \"content/ui/materials/icons/difficulty/flat/difficulty_skull_auric\",\
+        hogtied = \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\",\
+        being_revived = \"content/ui/materials/hud/interactions/icons/help\",\
+        default = \"content/ui/materials/icons/player_states/incapacitated\",\
+    }\
+})\
+\
+material = state.needs_help_icon[vars.current_player_state] or state.needs_help_icon.default",
+						kind = "code",
+					},
+					shift = {
+						body = "setup({\
+    needs_help_shift = {\
+        icon_is_bigger_so_make_smaller = {15, 11},\
+    },\
+    needs_help_icon_to_shift = {\
+        grabbed = \"icon_is_bigger_so_make_smaller\", -- melee_hand\
+        consumed = \"icon_is_bigger_so_make_smaller\", -- nurgle corruption\
+        mutant_charged = \"icon_is_bigger_so_make_smaller\", -- melee_hand\
+        netted = \"icon_is_bigger_so_make_smaller\", -- smiter\
+        -- Difficulty skulls are already big\
+        --warp_grabbed = \"\",\
+        --hogtied = \"\",\
+        being_revived = \"icon_is_bigger_so_make_smaller\", -- help hand\
+    },\
+})\
+\
+local shift_amount = state.needs_help_icon_to_shift[vars.current_player_state]\
+if shift_amount then\
+    shift = state.needs_help_shift[shift_amount]\
+end",
+						kind = "code",
+					},
+					size = {
+						body = "setup({\
+    needs_help_new_size = {\
+        icon_is_bigger_so_make_smaller = {45, 45},\
+    },\
+    needs_help_icon_to_shift = {\
+        grabbed = \"icon_is_bigger_so_make_smaller\", -- melee_hand\
+        consumed = \"icon_is_bigger_so_make_smaller\", -- nurgle corruption\
+        mutant_charged = \"icon_is_bigger_so_make_smaller\", -- melee_hand\
+        netted = \"icon_is_bigger_so_make_smaller\", -- smiter\
+        -- Difficulty skulls are already big\
+        --warp_grabbed = \"\",\
+        --hogtied = \"\",\
+        being_revived = \"icon_is_bigger_so_make_smaller\", -- help hand\
+    },\
+})\
+\
+local shift_key = state.needs_help_icon_to_shift[vars.current_player_state]\
+if shift_key then\
+    size = state.needs_help_new_size[shift_key]\
+end",
+						kind = "code",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "use_needs_help_owo",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "state.requires_help",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "needs_help_enable_in_variables_if_not_using_bdi",
+			label = "Needs Help (Enable in Variables if not using BDI)",
+			offset = {
+				-1565,
+				269,
+			},
+			style = {
+				color = {
+					255,
+					244,
+					0,
+					0,
+				},
+				size = {
+					75,
+					75,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/icons/weapons/actions/smiter",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					visible = {
+						kind = "variable",
+						variable = "player_is_on_last_wound",
 					},
 				},
 			},
@@ -1970,6 +2094,14 @@ visible = (\
 									},
 									op = "true",
 								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
+									},
+									op = "true",
+								},
 							},
 						},
 						kind = "conditions",
@@ -2019,6 +2151,14 @@ visible = (\
 									lhs = {
 										kind = "variable",
 										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
 									},
 									op = "true",
 								},
@@ -2107,9 +2247,16 @@ visible = (\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
 									},
 									op = "true",
 								},
@@ -2161,9 +2308,16 @@ visible = (\
 								{
 									join = "and",
 									lhs = {
-										field = "t.held",
-										kind = "source",
-										source = "keys",
+										kind = "variable",
+										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
 									},
 									op = "true",
 								},
@@ -2216,6 +2370,14 @@ visible = (\
 									},
 									op = "true",
 								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
+									},
+									op = "true",
+								},
 							},
 						},
 						kind = "conditions",
@@ -2256,7 +2418,16 @@ visible = (\
 					},
 					visible = {
 						conditions = {
-							rows = {},
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
+									},
+									op = "true",
+								},
+							},
 						},
 						kind = "conditions",
 					},
@@ -2305,6 +2476,14 @@ visible = (\
 									},
 									op = "true",
 								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
+									},
+									op = "true",
+								},
 							},
 						},
 						kind = "conditions",
@@ -2341,147 +2520,6 @@ visible = (\
 			callbacks = {
 				value = {
 					color = {
-						body = "setup({\
-    needs_help_color = {\
-        danger = {255, 255, 57, 57},\
-        corrupting = {211, 137, 56, 199},\
-        dark_fade = {211, 0, 0, 0},\
-        light_fade = {211, 255, 255, 255},\
-    }\
-})\
-\
-if sources.player_1.state.requires_help then\
-    -- See the materials page\
-    if sources.player_1.state.grabbed then\
-        color = state.needs_help_color.light_fade\
-    elseif sources.player_1.state.consumed then\
-        color = state.needs_help_color.corrupting\
-    elseif sources.player_1.state.mutant_charged then\
-        color = state.needs_help_color.light_fade\
-    elseif sources.player_1.state.netted then\
-        color = state.needs_help_color.danger\
-    elseif sources.player_1.state.pounced then\
-        color = state.needs_help_color.danger\
-    elseif sources.player_1.state.warp_grabbed then\
-        color = state.needs_help_color.danger\
-    elseif sources.player_1.state.hogtied then\
-        color = state.needs_help_color.dark_fade\
-    elseif sources.player_1.state.being_revived then\
-        color = state.needs_help_color.light_fade\
-    else\
-        color = state.needs_help_color.danger\
-    end\
-end\
-",
-						kind = "code",
-					},
-					material = {
-						body = "--[[\
-setup({\
-    needs_help_icon = {\
-        grabbed = \"content/ui/materials/icons/portraits/minion_portraits/chaos_spawn_portrait\",\
-        -- consumed = \"content/ui/materials/icons/portraits/minion_portraits/beast_of_nurgle_portrait\",\
-        consumed = \"content/ui/materials/icons/circumstances/nurgle_manifestation_01\",\
-        -- mutant_charged = \"content/ui/materials/icons/portraits/minion_portraits/mutant_portrait\",\
-        mutant_charged = \
-        netted = \"content/ui/materials/icons/portraits/minion_portraits/renegade_trapper_portrait\",\
-        pounced = \"content/ui/materials/icons/portraits/minion_portraits/chaos_hound_portrait\",\
-        warp_grabbed = \"content/ui/materials/icons/portraits/minion_portraits/chaos_daemonhost_portrait\",\
-        hogtied = \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\",\
-        being_revived = \"content/ui/materials/hud/interactions/icons/help\",\
-        default = \"content/ui/materials/icons/player_states/incapacitated\",\
-    }\
-})\
-]]\
-if sources.player_1.state then\
-    -- I didn't see a way to get player state as a string, then just do table access\
-    -- So here's this ugly elif chain\
-    -- I don't see a reason to have the states table in that case?\
-    if sources.player_1.state.grabbed then\
-        -- material = state.needs_help_icon.grabbed\
-        return \"content/ui/materials/icons/weapons/actions/melee_hand\"\
-    elseif sources.player_1.state.consumed then\
-        -- material = state.needs_help_icon.consumed\
-        return \"content/ui/materials/icons/circumstances/nurgle_manifestation_01\"\
-    elseif sources.player_1.state.mutant_charged then\
-        -- material = state.needs_help_icon.mutant_charged\
-        return \"content/ui/materials/icons/weapons/actions/melee_hand\"\
-    elseif sources.player_1.state.netted then\
-        -- material = state.needs_help_icon.netted\
-        return \"content/ui/materials/icons/weapons/actions/smiter\"\
-    elseif sources.player_1.state.pounced then\
-        -- material = state.needs_help_icon.pounced\
-        return \"content/ui/materials/icons/circumstances/hunting_grounds_01\"\
-    elseif sources.player_1.state.warp_grabbed then\
-        -- material = state.needs_help_icon.warp_grabbed\
-        return \"content/ui/materials/icons/difficulty/flat/difficulty_skull_auric\"\
-    elseif sources.player_1.state.hogtied then\
-        -- material = state.needs_help_icon.hogtied\
-        return \"content/ui/materials/icons/difficulty/flat/difficulty_skull_uprising\"\
-    elseif sources.player_1.state.being_revived then\
-        -- material = state.needs_help_icon.being_revived\
-        return \"content/ui/materials/hud/interactions/icons/help\"\
-    elseif sources.player_1.state.requires_help then\
-        -- material = state.needs_help_icon.default\
-        return \"content/ui/materials/icons/player_states/incapacitated\"\
-    end\
-end\
-",
-						kind = "code",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										kind = "variable",
-										variable = "use_needs_help_owo",
-									},
-									op = "true",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "state.requires_help",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "needs_help_enable_in_variables_if_not_using_bdi",
-			label = "Needs Help (Enable in Variables if not using BDI)",
-			offset = {
-				-1550,
-				280,
-			},
-			style = {
-				color = {
-					255,
-					244,
-					0,
-					0,
-				},
-				size = {
-					45,
-					45,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/icons/weapons/actions/smiter",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					color = {
 						field = "identity.slot_color",
 						kind = "source",
 						source = "player_1",
@@ -2511,124 +2549,30 @@ end\
 						source = "player_1",
 					},
 					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										kind = "variable",
-										variable = "hotkey_held",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "status.corruption_percent",
-										kind = "source",
-										source = "player_1",
-									},
-									op = ">=",
-									rhs = {
-										kind = "fixed",
-										value = 50,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.requires_help",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.health",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 100,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.wounds",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "status.toughness",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 1,
-									},
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "false",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "state.alive",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "changed",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "effects.unkillable",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										kind = "variable",
-										variable = "show_health_detail",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
+						body = "if gamemode == \"hub\" then\
+    -- Always shown in hub\
+    visible = vars.show_hub_plate and vars.show_hub_plate ~= 0\
+else\
+    local show_health_detail_11 = vars.show_health_detail\
+    local requires_help_4 = sources.player_1.state.requires_help\
+    local last_wound = vars.player_is_on_last_wound\
+    local toughness_regen_blocked_69 = vars.player_toughness_regen_is_blocked\
+    local changed_2 = anim.changed(state, \"player_name_2_visible_2\", health_percent_2)\
+    local corruption_percent_3 = sources.player_1.status.corruption_percent\
+    visible = (\
+        -- Show health detail covers: Hotkey, or player holding heal\
+        (show_health_detail_11 and show_health_detail_11 ~= 0)\
+        or (requires_help_4 and requires_help_4 ~= 0)\
+        or (last_wound and last_wound ~= 0)\
+        -- Toughness regen blocked. Good to know specifically who since the icon is rough.\
+        or (toughness_regen_blocked_69 and toughness_regen_blocked_69 ~= 0)\
+        -- More specific than just when there's health. Specifically when changed below 50% corruption\
+        or (changed_2\
+            and (tonumber(corruption_percent_3) ~= nil and tonumber(corruption_percent_3) >= 50)\
+        )\
+    ) and true or false\
+end",
+						kind = "code",
 					},
 				},
 			},
@@ -2685,6 +2629,14 @@ end\
 									lhs = {
 										kind = "variable",
 										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "show_hub_plate",
 									},
 									op = "true",
 								},
@@ -2776,6 +2728,15 @@ end\
 				"false",
 			},
 			type = "enum",
+		},
+		{
+			binding = {
+				kind = "fixed",
+				value = true,
+			},
+			exposed = true,
+			id = "show_hub_plate",
+			type = "bool",
 		},
 		{
 			binding = {
@@ -2931,6 +2892,33 @@ end\
 		},
 		{
 			binding = {
+				body = "setup({\
+    ally_icon_show_low_health = get_mod(\"hud_studio_owo\"):get(\"ally_icon_show_low_health\") or 100,\
+})\
+\
+-- Generated from the Condition Builder.\
+local held_1 = sources.keys.t.held\
+local health_percent_2 = sources.player_1.status.health_percent\
+local changed_2 = anim.changed(state, \"health_icon_visible_2\", health_percent_2)\
+local requires_help_3 = sources.player_1.state.requires_help\
+local health_4 = sources.player_1.status.health\
+local wounds_5 = sources.player_1.status.wounds\
+value = (\
+    (held_1 and held_1 ~= 0)\
+    or changed_2\
+    or (requires_help_3 and requires_help_3 ~= 0 and (not sources.player_1.state.hogtied))\
+    or (tonumber(health_4) ~= nil and tonumber(health_4) < state.ally_icon_show_low_health)\
+    or (tonumber(wounds_5) == 1)\
+    or (workspace.player_1_is_holding_heal())\
+) and true or false",
+				kind = "code",
+				value = false,
+			},
+			id = "show_health_icon",
+			type = "bool",
+		},
+		{
+			binding = {
 				body = "-- Generated from the Condition Builder.\
 local held_1 = sources.keys.t.held\
 local downed_2 = sources.player_1.state.downed\
@@ -2944,6 +2932,139 @@ value = (\
 			},
 			id = "show_health_detail",
 			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "status.wounds",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "player_is_on_last_wound",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "effects.unkillable",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "player_is_unkillable",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "effects.toughness_regen_blocked",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "player_toughness_regen_is_blocked",
+			type = "bool",
+		},
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										kind = "variable",
+										variable = "hotkey_held",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "status.toughness_broken",
+										kind = "source",
+										source = "player_1",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										kind = "variable",
+										variable = "player_toughness_regen_is_blocked",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = true,
+					},
+				},
+				kind = "cases",
+				value = false,
+			},
+			id = "show_toughness_icon",
+			type = "bool",
+		},
+		{
+			binding = {
+				body = "value = workspace.get_given_player_state_as_string(sources.player_1)",
+				kind = "code",
+				value = "",
+			},
+			id = "current_player_state",
+			type = "text",
 		},
 	},
 	version = 10,

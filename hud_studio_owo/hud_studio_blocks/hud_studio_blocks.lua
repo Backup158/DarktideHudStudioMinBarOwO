@@ -370,6 +370,48 @@ return false",
 			setup = "",
 			shared = true,
 		},
+		{
+			body = "if given_player_source.state then\
+    -- I didn't see a way to get player state as a string directly\
+    -- So here's this ugly elif chain\
+    -- I am certain there's a better way but I uh, how you say, don't give shit\
+    if given_player_source.state.grabbed then\
+        return \"grabbed\"\
+    elseif given_player_source.state.consumed then\
+        return \"consumed\"\
+    elseif given_player_source.state.mutant_charged then\
+        return \"mutant_charged\"\
+    elseif given_player_source.state.netted then\
+        return \"netted\"\
+    elseif given_player_source.state.pounced then\
+        retrun \"pounced\"\
+    elseif given_player_source.state.warp_grabbed then\
+        return \"warp_grabbed\"\
+    elseif given_player_source.state.hogtied then\
+        return \"hogtied\"\
+    elseif given_player_source.state.being_revived then\
+        return \"being_revived\"\
+    elseif given_player_source.state.requires_help then\
+        return \"requires_help\"\
+    end\
+end\
+",
+			name = "get_given_player_state_as_string",
+			params = {
+				{
+					description = "The player from sources",
+					name = "given_player_source",
+					type = "table",
+				},
+			},
+			returns = {
+				{
+					description = "state_name",
+					type = "string",
+				},
+			},
+			setup = "",
+		},
 	},
 	generated_by = "hud_studio",
 	label = "HUD Studio - Opposition within Oligarchy, Hussies Under Duress (OwO HUD)",

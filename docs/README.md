@@ -213,6 +213,9 @@ All will appear on holding hotkey T
         - Disable this if it's annoying. I'm leaving this here for when there's a workaround found.
 - Blitz recharge numerical
     - Same and also disabled
+- When playing as Sister Novitiate, the Blitz count is instead replaced by ability and 2nd ability count
+    - The main ability is on top, marked by the knife
+    - The 2nd ability is blow, marked by the lightning
 
 *Blitz inspection.*
 
