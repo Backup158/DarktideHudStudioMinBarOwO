@@ -14,7 +14,7 @@ return {
 	library_label = "OwO Hub Player Info",
 	localizations = {},
 	member_id = "owo_hub_player_info",
-	mod_version = 7,
+	mod_version = 8,
 	name = "owo_hub_player_info",
 	nodes = {
 		{
@@ -253,7 +253,7 @@ return {
 			id = "keystone",
 			label = "Keystone",
 			offset = {
-				313,
+				314,
 				165,
 			},
 			style = {
@@ -290,7 +290,7 @@ return {
 			id = "keystone_border",
 			label = "Keystone Border",
 			offset = {
-				313,
+				314,
 				165,
 			},
 			style = {
